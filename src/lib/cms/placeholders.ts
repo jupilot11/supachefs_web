@@ -1,27 +1,47 @@
-const MARK = /\[Placeholder/i;
+// A to-do blank in admin copy: "[Placeholder: …]", "[schedule TBD]", "[—]" (an amount still to come) or "[Founder name]".
+// Ordinary brackets ("Humba [pork belly]") are not blanks.
+const BLANK = /\[(?:Placeholder[^\]]*|[^\]]*\bTBD\b[^\]]*|[—–]+|[A-Z][a-z]+ name)\]/i;
 const NOTE = /\s*\[Placeholder[^\]]*\]/gi;
+// The earnings fee row is a template: settings fill its "[XX%]" and the amount beside it, so its blanks are expected.
+const TEMPLATE = /\[XX%\]/;
 
-// An array entry (card, FAQ, step, chip) is unpublishable when one of its own text fields has a note.
-const hasNote = (item: unknown): boolean =>
+const texts = (item: unknown): string[] =>
   typeof item === "string"
-    ? MARK.test(item)
-    : item !== null &&
-      typeof item === "object" &&
-      !Array.isArray(item) &&
-      Object.values(item).some((v) => typeof v === "string" && MARK.test(v));
+    ? [item]
+    : item !== null && typeof item === "object" && !Array.isArray(item)
+      ? Object.values(item).filter((v): v is string => typeof v === "string")
+      : [];
+
+// An array entry (card, FAQ, step, chip, row, paragraph) is unpublishable when one of its own text fields has a blank.
+const hasBlank = (item: unknown): boolean => {
+  const own = texts(item);
+  return !own.some((t) => TEMPLATE.test(t)) && own.some((t) => BLANK.test(t));
+};
+
+// Loose text loses its "[Placeholder: …]" notes, and any sentence still holding a blank, so nothing reads half-written.
+const cleanText = (text: string): string =>
+  text
+    .replace(NOTE, "")
+    .split(/(?<=[.!?])\s+/)
+    .filter((sentence) => !BLANK.test(sentence))
+    .join(" ")
+    .trim();
 
 /**
- * Admin drafts carry "[Placeholder: ...]" to-do notes. A visitor must never read one: an array entry
- * with a note is dropped whole, and loose text (a paragraph, a body) just loses the note.
+ * Admin drafts carry to-do blanks. A visitor must never read one: an array entry with a blank is dropped whole,
+ * and loose text (a paragraph, a body, a single field) loses the sentence the blank is in, which can leave it empty.
  * shortcut: a group whose entries are all dropped stays as an empty heading; upgrade if the CMS ever ships that.
  */
 export function dropPlaceholders<T>(value: T): T {
-  if (typeof value === "string") return value.replace(NOTE, "").trim() as T;
+  if (typeof value === "string") return cleanText(value) as T;
   if (Array.isArray(value))
-    return value.filter((i) => !hasNote(i)).map(dropPlaceholders) as T;
-  if (value !== null && typeof value === "object")
+    return value.filter((i) => !hasBlank(i)).map(dropPlaceholders) as T;
+  if (value !== null && typeof value === "object") {
+    // A template row keeps its text as written, for the block to fill in
+    if (texts(value).some((t) => TEMPLATE.test(t))) return value;
     return Object.fromEntries(
       Object.entries(value).map(([k, v]) => [k, dropPlaceholders(v)]),
     ) as T;
+  }
   return value;
 }

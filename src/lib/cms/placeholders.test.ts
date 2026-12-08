@@ -44,10 +44,54 @@ describe("dropPlaceholders", () => {
   });
 });
 
+describe("other to-do blanks", () => {
+  it("drops a row whose figure is a blank dash", () => {
+    const out = dropPlaceholders({
+      rows: [
+        { label: "Example", value: "₱1,800" },
+        { label: "Tips (100% yours)", value: "+₱[—]" },
+      ],
+    });
+    expect(out.rows).toEqual([{ label: "Example", value: "₱1,800" }]);
+  });
+
+  it("keeps the fee row: its [XX%] and amount are filled in from settings", () => {
+    const row = { label: "SupaChefs fee [XX%]", value: "−₱[—]" };
+    expect(dropPlaceholders({ rows: [row] }).rows).toEqual([row]);
+  });
+
+  it("drops a paragraph that names a [Founder name]-style blank", () => {
+    const out = dropPlaceholders({
+      paragraphs: ["[Founder name] kept seeing it.", "The food was great."],
+    });
+    expect(out.paragraphs).toEqual(["The food was great."]);
+  });
+
+  it("drops the sentence that holds a TBD blank, and empties a field that is only one", () => {
+    expect(dropPlaceholders("Paid weekly. Cut-off is [day TBD]. Ask us.")).toBe(
+      "Paid weekly. Ask us.",
+    );
+    expect(dropPlaceholders("[schedule TBD]")).toBe("");
+  });
+
+  it("leaves ordinary brackets alone", () => {
+    expect(dropPlaceholders("Humba [pork belly] stew")).toBe(
+      "Humba [pork belly] stew",
+    );
+    expect(dropPlaceholders({ chips: ["Cebu [City]"] }).chips).toEqual([
+      "Cebu [City]",
+    ]);
+  });
+});
+
 describe("what visitors can receive", () => {
   it.each(PAGE_SLUGS)("page %s has no placeholder note", (slug) => {
     const page = dropPlaceholders(pageSchema.parse(pageFixtures[slug]));
     expect(JSON.stringify(page)).not.toMatch(/\[Placeholder/i);
+    // Blanks other than the fee row's [XX%] template, which settings fill in
+    expect(
+      JSON.stringify(page).replace(/SupaChefs fee \[XX%\]","value":"−₱\[—\]/g, ""),
+    ).not.toMatch(/\[(?:[^\]]*\bTBD\b[^\]]*|[—–]+|[A-Z][a-z]+ name)\]/);
   });
   it.each(["customers", "chefs"] as const)("faqs %s has none", (a) => {
     const faqs = dropPlaceholders(faqsSchema.parse(faqFixtures[a]));

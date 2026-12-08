@@ -135,6 +135,10 @@
     font-size: 16px;
     line-height: 1.7;
   }
+  /* No lone word on a paragraph's last line ("…a face behind / it."); browsers without it wrap as before */
+  :where(p, li, dd, blockquote) {
+    text-wrap: pretty;
+  }
   /* Brand-orange focus ring on every interactive element */
   :where(
     a,

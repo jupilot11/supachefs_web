@@ -79,9 +79,12 @@ export function Earnings({
             </div>
           )}
         </dl>
-        <p className="mt-5 text-sm text-secondary">
-          Payouts: {data.payout_schedule} to your {data.payout_method}.
-        </p>
+        {/* Both halves or neither: a blank one is dropped before it gets here */}
+        {data.payout_schedule && data.payout_method && (
+          <p className="mt-5 text-sm text-secondary">
+            Payouts: {data.payout_schedule} to your {data.payout_method}.
+          </p>
+        )}
       </Reveal>
     </Section>
   );

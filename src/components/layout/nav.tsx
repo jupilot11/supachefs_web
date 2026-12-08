@@ -27,18 +27,18 @@ import { Wordmark } from "./wordmark";
 const hiw = [
   {
     href: "/how-it-works/customers",
-    label: "For Customers",
+    label: "For customers",
     blurb: "Order homemade meals in five steps",
   },
   {
     href: "/how-it-works/chefs",
-    label: "For Chefs",
+    label: "For chefs",
     blurb: "Cook from home, on your own schedule",
   },
 ];
 
 const topLinks = [
-  { href: "/become-a-chef", label: "Become a Chef" },
+  { href: "/become-a-chef", label: "Become a chef" },
   { href: "/about", label: "About" },
   { href: "/faqs", label: "FAQs" },
 ];
@@ -89,7 +89,7 @@ export function Nav({
                   pathname.startsWith("/how-it-works") && "border-brand",
                 )}
               >
-                How It Works
+                How it works
               </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="flex w-[310px] flex-col gap-0.5 p-1">
@@ -124,19 +124,20 @@ export function Nav({
           </NavigationMenuList>
         </NavigationMenu>
 
+        {/* ml-auto: the menu is only as wide as its links (max-w-max), so the action is pushed to the right edge */}
         {chefSide ? (
           <Link
             href={onApply ? "#apply" : "/become-a-chef#apply"}
-            className={cn(buttonVariants({ size: "default" }), "lg:px-5")}
+            className={cn(buttonVariants({ size: "default" }), "lg:ml-auto lg:px-5")}
           >
             Apply now
           </Link>
         ) : (
           <DownloadButton
             store={store}
-            label="Download the App"
+            label="Download the app"
             size="default"
-            className="whitespace-nowrap lg:px-5"
+            className="whitespace-nowrap lg:ml-auto lg:px-5"
           />
         )}
 

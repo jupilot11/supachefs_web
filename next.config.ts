@@ -32,6 +32,15 @@ const nextConfig: NextConfig = {
       ],
     },
   ],
+  // The header's "How It Works" is a menu with no page of its own; a typed or shared /how-it-works lands on the customer page.
+  // Temporary (307), so a How It Works overview page can take the address later.
+  redirects: async () => [
+    {
+      source: "/how-it-works",
+      destination: "/how-it-works/customers",
+      permanent: false,
+    },
+  ],
   // The brief's model: fetch() with next.tags / next.revalidate (tag-based ISR).
   // create-next-app enables Cache Components by default, which replaces that model.
   cacheComponents: false,
