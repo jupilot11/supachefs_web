@@ -8,9 +8,9 @@ export function parseAmount(raw: string): number | null {
   return n > 0 ? n : null;
 }
 
-/** The platform fee row, not any row that happens to say "fee" (a "Delivery fee" row is not ours). */
+/** The SupaChefs Partnership (platform fee) row, not any row that happens to say "fee" (a "Delivery fee" row is not ours). */
 export const isFeeRow = (label: string) =>
-  /\[XX%\]|^supachefs fee/i.test(label.trim());
+  /\[XX%\]|^supachefs (fee|partnership)/i.test(label.trim());
 
 export function receiveAmount(example: number, feePercent: number) {
   const fee = (example * feePercent) / 100;

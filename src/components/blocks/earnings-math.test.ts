@@ -19,6 +19,9 @@ describe("isFeeRow", () => {
   it("matches the platform fee row only", () => {
     expect(isFeeRow("SupaChefs fee [XX%]")).toBe(true);
     expect(isFeeRow("SupaChefs fee (12%)")).toBe(true);
+    // FB-027: the row's new name
+    expect(isFeeRow("SupaChefs Partnership [XX%]")).toBe(true);
+    expect(isFeeRow("SupaChefs Partnership (12%)")).toBe(true);
     expect(isFeeRow("Delivery fee (paid by customer)")).toBe(false);
     expect(isFeeRow("Tips (100% yours)")).toBe(false);
   });
