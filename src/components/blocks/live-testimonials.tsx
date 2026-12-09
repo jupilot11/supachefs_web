@@ -17,13 +17,16 @@ const Stars = ({ rating }: { rating: number }) => (
   <span
     role="img"
     aria-label={`${rating} out of 5 stars`}
-    className="flex gap-0.5 text-orange-dark"
+    className="flex gap-0.5"
   >
+    {/* Guide: filled stars Brand Orange, empty stars Sand */}
     {[1, 2, 3, 4, 5].map((n) => (
       <Star
         key={n}
         aria-hidden="true"
-        className={n <= rating ? "size-4 fill-current" : "size-4"}
+        className={
+          n <= rating ? "size-4 fill-current text-brand" : "size-4 text-sand"
+        }
       />
     ))}
   </span>
@@ -71,7 +74,8 @@ export async function LiveTestimonials({ id }: { id: string }) {
           >
             <figure className="flex h-full flex-col gap-4">
               <Stars rating={t.rating} />
-              <blockquote className="flex-1 text-primary">
+              {/* A customer speaking: Lora 400 italic, the guide's voice for quoted people */}
+              <blockquote className="flex-1 font-serif text-lg leading-[1.6] text-primary italic">
                 <p>“{t.text}”</p>
               </blockquote>
               <figcaption className="text-sm">

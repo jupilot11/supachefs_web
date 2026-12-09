@@ -44,7 +44,7 @@ const topLinks = [
 ];
 
 const itemClass =
-  "relative inline-flex h-11 items-center rounded-none border-b-2 border-transparent bg-transparent px-0 text-[15px] font-medium text-primary hover:bg-transparent focus:bg-transparent aria-[current=page]:border-brand data-popup-open:bg-transparent";
+  "relative inline-flex h-11 items-center rounded-none border-b-2 border-transparent bg-transparent px-0 text-base font-medium text-primary hover:bg-transparent focus:bg-transparent aria-[current=page]:border-brand data-popup-open:bg-transparent";
 
 export function Nav({
   store,
@@ -128,7 +128,10 @@ export function Nav({
         {chefSide ? (
           <Link
             href={onApply ? "#apply" : "/become-a-chef#apply"}
-            className={cn(buttonVariants({ size: "default" }), "lg:ml-auto lg:px-5")}
+            className={cn(
+              buttonVariants({ size: "default" }),
+              "lg:ml-auto lg:px-5",
+            )}
           >
             Apply now
           </Link>
@@ -160,7 +163,7 @@ export function Nav({
               <MobileLink href="/" onNavigate={() => setOpen(false)}>
                 Home
               </MobileLink>
-              <span className="pt-4 pb-1 text-xs font-semibold tracking-[0.1em] text-secondary uppercase">
+              <span className="caps-label pt-4 pb-1 text-secondary">
                 How it works
               </span>
               {hiw.map((l) => (

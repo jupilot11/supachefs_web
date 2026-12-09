@@ -22,7 +22,7 @@ export async function FaqPreview({
         </h2>
         <a
           href={chefs ? "/faqs#chefs" : "/faqs"}
-          className="inline-flex min-h-11 items-center text-[15px] font-semibold text-orange-dark hover:underline"
+          className="inline-flex min-h-11 items-center text-base font-semibold text-orange-dark hover:underline"
         >
           {chefs ? "All chef FAQs →" : "All customer FAQs →"}
         </a>

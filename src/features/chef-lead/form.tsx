@@ -39,7 +39,7 @@ const fieldClass =
 
 const selectClass = cn(
   fieldClass,
-  "w-full appearance-none border pr-10 outline-none focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-orange-tint aria-invalid:border-error",
+  "w-full appearance-none border pr-10 outline-none focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-error aria-invalid:bg-error-tint",
 );
 
 function SelectWrap({ children }: { children: React.ReactNode }) {

@@ -33,12 +33,11 @@ function Band({ id, data, settings }: Props) {
         )}
       >
         <Reveal className="flex flex-col justify-center gap-4 p-6 md:p-10 lg:gap-5 lg:p-12">
-          <h2 className="max-w-[14em] text-[30px] leading-[1.1] font-extrabold tracking-[-0.02em] text-balance lg:text-4xl lg:leading-[1.08] lg:tracking-[-0.025em] xl:text-[44px]">
+          <h2 className="max-w-[14em] text-2xl leading-[1.15] font-extrabold tracking-[-0.02em] text-balance lg:text-4xl lg:leading-[1.1] lg:tracking-[-0.025em] xl:text-5xl">
             {data.title}
           </h2>
-          <p className="max-w-[440px] text-orange-wash lg:text-xl lg:leading-[1.55]">
-            {data.body}
-          </p>
+          {/* White, not Orange Wash: the guide keeps tints for fills, never text */}
+          <p className="max-w-[440px] text-white lg:text-lg">{data.body}</p>
           <div className="mt-2 flex flex-col gap-3 lg:mt-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-7 lg:gap-y-3">
             <CmsLink
               cta={data.primary_cta}
@@ -76,7 +75,7 @@ function Download({ id, data, settings }: Props) {
     >
       <Reveal className="flex max-w-[560px] flex-col gap-3.5">
         <Eyebrow>{data.eyebrow}</Eyebrow>
-        <h2 className="text-[28px] leading-[1.15] font-extrabold tracking-[-0.02em] text-balance text-primary lg:text-[46px] lg:leading-[1.1] lg:tracking-[-0.025em]">
+        <h2 className="text-2xl leading-[1.15] font-extrabold tracking-[-0.02em] text-balance text-primary lg:text-5xl lg:leading-[1.1] lg:tracking-[-1px]">
           {data.title}
         </h2>
         <p className="text-secondary lg:text-lg">{data.body}</p>
@@ -90,7 +89,7 @@ function Download({ id, data, settings }: Props) {
           cta={data.secondary_cta}
           store={settings.store}
           variant="link"
-          className="text-[15px]"
+          className="text-base"
         />
       </Reveal>
     </Section>
@@ -106,7 +105,7 @@ function Centered({ id, data, settings }: Props) {
     >
       <Reveal className="flex max-w-2xl flex-col items-center gap-4">
         <Eyebrow>{data.eyebrow}</Eyebrow>
-        <h2 className="text-[28px] leading-[1.15] font-extrabold tracking-[-0.02em] text-balance text-primary lg:text-[42px]">
+        <h2 className="text-2xl leading-[1.15] font-extrabold tracking-[-0.02em] text-balance text-primary lg:text-5xl lg:leading-[1.1] lg:tracking-[-1px]">
           {data.title}
         </h2>
         {paragraphs(data.body).map((p, idx) => (

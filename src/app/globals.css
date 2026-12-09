@@ -26,6 +26,7 @@
   --sand-light: #eae2dc;
   --sand: #d4c8c0;
   --warm-gray: #6b5b52;
+  --warm-gray-light: #a89e98; /* disabled text and placeholders only */
   --brown-mid: #4a3830;
   --charcoal: #2a1f1a;
   --near-black: #1a1210;
@@ -34,8 +35,9 @@
   --error-tint: #fdecea;
 
   --brand: var(--orange);
-  --brand-hover: var(--orange-light);
-  --brand-pressed: var(--orange-dark);
+  /* Buttons fill with orange-dark (white on #E84C1E is 3.8:1), so hover goes one step darker, never lighter */
+  --brand-hover: var(--orange-deep);
+  --brand-pressed: var(--orange-deep);
   --text-primary: var(--charcoal);
   --text-secondary: var(--warm-gray);
   --text-subhead: var(--brown-mid);
@@ -82,6 +84,7 @@
   --color-sand-light: var(--sand-light);
   --color-sand: var(--sand);
   --color-warm-gray: var(--warm-gray);
+  --color-warm-gray-light: var(--warm-gray-light);
   --color-brown-mid: var(--brown-mid);
   --color-charcoal: var(--charcoal);
   --color-near-black: var(--near-black);
@@ -161,8 +164,9 @@
 }
 
 @layer utilities {
+  /* Guide overline: 11px, 700, +0.12em, caps (same as the admin's .label-caps) */
   .caps-label {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.12em;
     line-height: 1.4;

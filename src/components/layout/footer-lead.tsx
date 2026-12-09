@@ -25,11 +25,11 @@ export function FooterLead({
       <div>
         <h2
           id="footer-lead-title"
-          className="text-2xl leading-[1.1] font-extrabold tracking-[-0.03em] text-balance lg:text-[28px]"
+          className="text-2xl leading-[1.1] font-extrabold tracking-[-0.03em] text-balance"
         >
           Still have a question? Ask a real person.
         </h2>
-        <p className="mt-1 text-[15px] text-orange-tint">
+        <p className="mt-1 text-base text-sand">
           Our team is in Cebu and replies within the day.
         </p>
       </div>
@@ -47,7 +47,7 @@ export function FooterLead({
             href={messengerUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center font-bold text-orange-tint underline underline-offset-4 hover:text-white"
+            className="inline-flex min-h-11 items-center font-bold text-white underline underline-offset-4 hover:text-sand"
           >
             Message us on Facebook
           </a>

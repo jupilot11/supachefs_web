@@ -89,7 +89,7 @@ test("desktop nav: How It Works dropdown opens by keyboard", async ({
   const trigger = page.getByRole("button", { name: "How It Works" });
   await trigger.focus();
   await page.keyboard.press("Enter");
-  const customers = page.getByRole("link", { name: /For Customers/ });
+  const customers = page.getByRole("link", { name: /For customers/i });
   await expect(customers).toBeVisible();
   await expect(
     page.getByText("Order homemade meals in five steps"),
@@ -101,7 +101,7 @@ test("desktop nav: How It Works dropdown opens by keyboard", async ({
   await expect(customers).toBeHidden();
   // and by mouse hover
   await trigger.hover();
-  await expect(page.getByRole("link", { name: /For Chefs/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /For chefs/i })).toBeVisible();
 });
 
 test("desktop: Download the App opens a popover with both badges", async ({

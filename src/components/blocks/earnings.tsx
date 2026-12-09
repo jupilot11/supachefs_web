@@ -21,7 +21,7 @@ function Row({
       <dd
         className={
           strong
-            ? "text-xl font-extrabold text-primary"
+            ? "text-lg font-extrabold text-primary"
             : "font-bold text-primary"
         }
       >
@@ -73,7 +73,8 @@ export function Earnings({
           {calc && (
             <div className="flex items-baseline justify-between gap-4 pt-4">
               <dt className="font-bold text-primary">You receive</dt>
-              <dd className="text-2xl font-extrabold text-orange-dark">
+              {/* Brand Orange is fine here: 24px ExtraBold is large text, so 3.8:1 passes */}
+              <dd className="text-2xl font-extrabold text-brand">
                 {peso(calc.net)}
               </dd>
             </div>

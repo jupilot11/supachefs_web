@@ -19,6 +19,8 @@ export function Hero({
   );
   // "banner" (About): headline first, then a wide photo, always shown (a placeholder until one is set).
   const banner = variant === "banner";
+  // "display" (home): the guide's 72px display size, allowed once per page and only above the fold.
+  const display = variant === "display";
   // Otherwise no photo set: a headline without an empty picture slot.
   const textOnly = !banner && !data.image_url;
 
@@ -43,18 +45,20 @@ export function Hero({
         <div className="flex flex-col gap-4 lg:gap-5">
           <Eyebrow>{data.eyebrow}</Eyebrow>
           <h1
-            className={
-              banner
-                ? "max-w-[960px] text-[34px] leading-[1.1] font-extrabold tracking-[-0.025em] text-balance text-primary lg:text-[64px] lg:leading-[1.03] lg:tracking-[-0.03em]"
-                : "max-w-4xl text-[36px] leading-[1.08] font-extrabold tracking-[-0.025em] text-balance text-primary lg:text-[56px] lg:leading-[1.04] lg:tracking-[-0.03em]"
-            }
+            className={cn(
+              "text-[36px] leading-[1.1] font-extrabold tracking-[-0.025em] text-balance text-primary",
+              banner ? "max-w-[960px]" : "max-w-4xl",
+              display
+                ? "lg:text-[72px] lg:leading-[1.05] lg:tracking-[-2px]"
+                : "lg:text-5xl lg:leading-[1.1] lg:tracking-[-1px]",
+            )}
           >
             {data.title}
           </h1>
           {paragraphs(data.body).map((p, idx) => (
             <p
               key={`${idx}-${p}`}
-              className="max-w-[520px] text-secondary lg:text-[19px]"
+              className="max-w-[520px] text-secondary lg:text-lg"
             >
               {p}
             </p>
@@ -159,7 +163,7 @@ function BannerPhoto({
         <span
           className={cn(
             "absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-lg bg-white/95 px-3 py-1.5 text-orange-dark lg:bottom-4 lg:left-4",
-            src ? "text-[13px] lg:text-sm" : "font-mono text-xs lg:text-[13px]",
+            "text-[13px]",
           )}
         >
           {src ? caption : `PHOTO · ${caption}`}

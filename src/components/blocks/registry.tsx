@@ -27,6 +27,7 @@ const variants: Record<string, string> = {
   "how-it-works-chefs/handles": "checklist",
   "become-a-chef/requirements": "checklist",
   "become-a-chef/after": "timeline",
+  "home/hero": "display",
   "about/hero": "banner",
   "about/values": "numbered",
 };
