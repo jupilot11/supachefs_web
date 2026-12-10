@@ -11,6 +11,12 @@ function buildSchema(fixtures: boolean) {
     SITE_PREVIEW_TOKEN: z.string().min(1),
     NEXT_PUBLIC_SITE_URL: z.url(),
     NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1),
+    // Optional: a client-IP header the host's proxy sets and overwrites (see features/chef-lead/action.ts).
+    CLIENT_IP_HEADER: z
+      .string()
+      .regex(/^[a-z0-9-]+$/i)
+      .optional()
+      .or(z.literal("").transform(() => undefined)),
   });
 }
 

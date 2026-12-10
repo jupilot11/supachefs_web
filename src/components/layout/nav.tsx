@@ -186,14 +186,14 @@ export function Nav({
                 </MobileLink>
               ))}
               <Link
-                href="/become-a-chef"
+                href={onApply ? "#apply" : "/become-a-chef#apply"}
                 onClick={() => setOpen(false)}
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
                   "mt-5 h-12",
                 )}
               >
-                Cook with us
+                Apply now
               </Link>
             </nav>
           </SheetContent>

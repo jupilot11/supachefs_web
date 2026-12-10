@@ -3,8 +3,8 @@
     "slug": "home",
     "title": "Home",
     "seo": {
-      "title": "SupaChefs: homemade meals from home chefs in Cebu",
-      "description": "Real meals from home chefs in Lahug, Mandaue, Talamban and Banilad. Every dish has a name and a face behind it.",
+      "title": "Homemade meals from verified home cooks in Cebu",
+      "description": "Order homemade meals from home cooks in Lahug, Mandaue, Talamban and Banilad. Every chef passes an ID check, a call and a kitchen visit first.",
       "og_image_url": null
     },
     "sections": [
@@ -20,11 +20,11 @@
             "href": "#download"
           },
           "secondary_cta": {
-            "label": "Cook with us",
+            "label": "Become a chef",
             "href": "/become-a-chef"
           },
           "image_url": null,
-          "image_caption": "Nena · Talamban · cooking humba today"
+          "image_caption": ""
         }
       },
       {
@@ -206,7 +206,7 @@
     "slug": "how-it-works-customers",
     "title": "How It Works: For Customers",
     "seo": {
-      "title": "How SupaChefs works for customers",
+      "title": "How it works for customers",
       "description": "Find a home chef near you, order and pay in the app, then pick up or get it delivered. Five easy steps.",
       "og_image_url": null
     },
@@ -356,7 +356,7 @@
         "type": "cta",
         "data": {
           "eyebrow": "Hungry yet?",
-          "title": "Nena, Jose and Dodong are cooking today.",
+          "title": "Home cooks near you are cooking today.",
           "body": "",
           "primary_cta": {
             "label": "Download the app",
@@ -375,7 +375,7 @@
     "slug": "how-it-works-chefs",
     "title": "How It Works: For Chefs",
     "seo": {
-      "title": "How SupaChefs works for chefs",
+      "title": "How it works for chefs",
       "description": "Sell the food you already cook, from your own kitchen, on your own schedule. No minimums. Pause whenever life gets busy.",
       "og_image_url": null
     },
@@ -542,7 +542,7 @@
             "href": "/become-a-chef"
           },
           "secondary_cta": {
-            "label": "Just hungry? Download the App →",
+            "label": "Just hungry? Download the app →",
             "href": "#download"
           }
         }
@@ -554,7 +554,7 @@
     "slug": "become-a-chef",
     "title": "Become a Chef",
     "seo": {
-      "title": "Become a SupaChefs home chef",
+      "title": "Become a home chef",
       "description": "No minimum orders. No pressure. Cook 5 plates a week or 50, and pause whenever life gets busy. Apply in 10 minutes.",
       "og_image_url": null
     },
@@ -704,7 +704,7 @@
     "slug": "about",
     "title": "About",
     "seo": {
-      "title": "About SupaChefs",
+      "title": "About us",
       "description": "The best food in Cebu was always in someone's home. Meet the people building SupaChefs.",
       "og_image_url": null
     },

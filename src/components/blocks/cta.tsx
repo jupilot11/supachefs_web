@@ -1,5 +1,6 @@
 import { cn } from "cn";
 import { Reveal } from "@/components/motion/reveal";
+import { DownloadQr } from "@/components/layout/download-qr";
 import { StoreBadges } from "@/components/layout/store-badges";
 import type { BlockData, Settings } from "@/lib/cms/schemas";
 import { hasStore } from "@/lib/cms/store";
@@ -84,7 +85,12 @@ function Download({ id, data, settings }: Props) {
         delay={0.1}
         className="flex flex-col items-center gap-3 lg:items-end"
       >
-        <StoreBadges store={settings.store} />
+        <div className="flex items-center gap-6">
+          <StoreBadges store={settings.store} />
+          {hasStore(settings.store) && (
+            <DownloadQr className="hidden lg:flex" />
+          )}
+        </div>
         <CmsLink
           cta={data.secondary_cta}
           store={settings.store}

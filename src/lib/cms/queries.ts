@@ -27,7 +27,7 @@ import {
   topChefsFixture,
 } from "./fixtures";
 import { CmsError } from "./errors";
-import { dropPlaceholders } from "./placeholders";
+import { dropPlaceholders, dropPlaceholderText } from "./placeholders";
 
 // Fixtures run through the same parser as live data, so they cannot drift from the schemas.
 
@@ -64,10 +64,21 @@ export async function getFaqs(audience: Audience): Promise<Faqs> {
   return dropPlaceholders(faqs);
 }
 
+// Laravel returns content "" until an admin writes it; the page then shows a contact fallback (legal.tsx).
+const LEGAL_TITLES: Record<LegalPage, string> = {
+  terms: "Terms",
+  privacy: "Privacy Policy",
+};
+
 export async function getLegal(page: LegalPage): Promise<Legal> {
-  if (fixturesEnabled())
-    return parse(legalSchema, legalFixtures[page], `legal ${page}`);
-  return cmsFetch(`/api/legal/${page}`, legalSchema, { tag: "legal" });
+  const doc = fixturesEnabled()
+    ? parse(legalSchema, legalFixtures[page], `legal ${page}`)
+    : await cmsFetch(`/api/legal/${page}`, legalSchema, { tag: "legal" });
+  return {
+    ...doc,
+    title: dropPlaceholderText(doc.title) || LEGAL_TITLES[page],
+    content: dropPlaceholderText(doc.content),
+  };
 }
 
 // Live data: refreshed every 5 minutes. Nothing to show, or the API failing, gives [] so the section hides

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dropPlaceholders } from "./placeholders";
+import { dropPlaceholders, dropPlaceholderText } from "./placeholders";
 import { faqFixtures, pageFixtures } from "./fixtures";
 import { faqsSchema, PAGE_SLUGS, pageSchema } from "./schemas";
 
@@ -33,7 +33,11 @@ describe("dropPlaceholders", () => {
           topic: "Pay",
           items: [
             { id: 1, question: "Q1", answer: "A1" },
-            { id: 2, question: "Q2", answer: "straight to your [Placeholder: x]" },
+            {
+              id: 2,
+              question: "Q2",
+              answer: "straight to your [Placeholder: x]",
+            },
           ],
         },
       ],
@@ -90,12 +94,31 @@ describe("what visitors can receive", () => {
     expect(JSON.stringify(page)).not.toMatch(/\[Placeholder/i);
     // Blanks other than the fee row's [XX%] template, which settings fill in
     expect(
-      JSON.stringify(page).replace(/SupaChefs fee \[XX%\]","value":"−₱\[—\]/g, ""),
+      JSON.stringify(page).replace(
+        /SupaChefs fee \[XX%\]","value":"−₱\[—\]/g,
+        "",
+      ),
     ).not.toMatch(/\[(?:[^\]]*\bTBD\b[^\]]*|[—–]+|[A-Z][a-z]+ name)\]/);
   });
   it.each(["customers", "chefs"] as const)("faqs %s has none", (a) => {
     const faqs = dropPlaceholders(faqsSchema.parse(faqFixtures[a]));
     expect(JSON.stringify(faqs)).not.toMatch(/\[Placeholder/i);
     expect(faqs.groups.flatMap((g) => g.items).length).toBeGreaterThan(0);
+  });
+});
+
+describe("dropPlaceholderText (legal pages)", () => {
+  it("keeps paragraphs and line breaks while dropping the blanks", () => {
+    expect(
+      dropPlaceholderText(
+        "1. Data we collect.\nYour name. [Placeholder: list.]\n\n[Placeholder: second paragraph.]\n\n2. Contact.\nEmail us.",
+      ),
+    ).toBe("1. Data we collect.\nYour name.\n\n2. Contact.\nEmail us.");
+  });
+
+  it("returns empty text when everything was a blank", () => {
+    expect(dropPlaceholderText("[Placeholder: a.]\n\n[Placeholder: b.]")).toBe(
+      "",
+    );
   });
 });

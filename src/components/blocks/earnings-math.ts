@@ -16,3 +16,7 @@ export function receiveAmount(example: number, feePercent: number) {
   const fee = (example * feePercent) / 100;
   return { fee, net: example - fee };
 }
+
+/** CMS labels like "10 plates of humba × ₱180": no-break spaces before "×" and "₱" keep the amount on its word's line. */
+export const keepAmountTogether = (label: string) =>
+  label.replace(/ (?=[×₱])/g, " ");

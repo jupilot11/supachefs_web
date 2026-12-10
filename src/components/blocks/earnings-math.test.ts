@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { isFeeRow, parseAmount, receiveAmount } from "./earnings-math";
+import {
+  isFeeRow,
+  parseAmount,
+  receiveAmount,
+  keepAmountTogether,
+} from "./earnings-math";
 
 describe("parseAmount", () => {
   it.each([
@@ -30,5 +35,16 @@ describe("isFeeRow", () => {
 describe("receiveAmount", () => {
   it("deducts the live fee percent", () => {
     expect(receiveAmount(1800, 10)).toEqual({ fee: 180, net: 1620 });
+  });
+});
+
+describe("keepAmountTogether", () => {
+  it("binds a peso amount to the word before it so ₱180 never wraps alone", () => {
+    expect(keepAmountTogether("Example: 10 plates of humba × ₱180")).toBe(
+      "Example: 10 plates of humba × ₱180",
+    );
+  });
+  it("leaves labels without an amount alone", () => {
+    expect(keepAmountTogether("Tips (100% yours)")).toBe("Tips (100% yours)");
   });
 });

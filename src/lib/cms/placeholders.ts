@@ -1,6 +1,7 @@
 // A to-do blank in admin copy: "[Placeholder: …]", "[schedule TBD]", "[—]" (an amount still to come) or "[Founder name]".
 // Ordinary brackets ("Humba [pork belly]") are not blanks.
-const BLANK = /\[(?:Placeholder[^\]]*|[^\]]*\bTBD\b[^\]]*|[—–]+|[A-Z][a-z]+ name)\]/i;
+const BLANK =
+  /\[(?:Placeholder[^\]]*|[^\]]*\bTBD\b[^\]]*|[—–]+|[A-Z][a-z]+ name)\]/i;
 const NOTE = /\s*\[Placeholder[^\]]*\]/gi;
 // The earnings fee row is a template: settings fill its "[XX%]" and the amount beside it, so its blanks are expected.
 const TEMPLATE = /\[XX%\]/;
@@ -44,4 +45,16 @@ export function dropPlaceholders<T>(value: T): T {
     ) as T;
   }
   return value;
+}
+
+/**
+ * Long free text (Privacy, Terms): the same sentence rule, applied line by line so paragraphs and line
+ * breaks survive. Lines and paragraphs left empty are removed; all blanks gives "".
+ */
+export function dropPlaceholderText(text: string): string {
+  return text
+    .split(/\n\s*\n/)
+    .map((para) => para.split("\n").map(cleanText).filter(Boolean).join("\n"))
+    .filter(Boolean)
+    .join("\n\n");
 }

@@ -1,6 +1,11 @@
 import { Reveal } from "@/components/motion/reveal";
 import type { BlockData, Settings } from "@/lib/cms/schemas";
-import { isFeeRow, parseAmount, receiveAmount } from "./earnings-math";
+import {
+  isFeeRow,
+  keepAmountTogether,
+  parseAmount,
+  receiveAmount,
+} from "./earnings-math";
 import { Section, SectionHeader } from "./shared";
 
 const peso = (n: number) =>
@@ -67,7 +72,11 @@ export function Earnings({
                 value={calc ? `−${peso(calc.fee)}` : r.value}
               />
             ) : (
-              <Row key={`${idx}-${r.label}`} label={r.label} value={r.value} />
+              <Row
+                key={`${idx}-${r.label}`}
+                label={keepAmountTogether(r.label)}
+                value={r.value}
+              />
             ),
           )}
           {calc && (

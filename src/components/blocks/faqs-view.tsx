@@ -29,8 +29,8 @@ function setTab(next: Audience) {
 }
 
 const label: Record<Audience, string> = {
-  customers: "For Customers",
-  chefs: "For Chefs",
+  customers: "For customers",
+  chefs: "For chefs",
 };
 const intro: Record<Audience, string> = {
   customers:
@@ -193,9 +193,12 @@ export function FaqsView({ data }: { data: Record<Audience, Faqs> }) {
         // A panel that is animating out keeps its own audience's questions, not the new tab's
         const groups = a === tab ? visible : data[a].groups;
         return (
+          // keepMounted: the other audience's panel stays in the HTML (hidden), so every question the
+          // FAQPage structured data lists is on the page.
           <TabsContent
             key={a}
             value={a}
+            keepMounted
             className="bg-subtle py-10 lg:py-[88px]"
           >
             <div className="container-page grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-16">

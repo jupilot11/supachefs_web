@@ -17,7 +17,7 @@ export function Hero({
   const hasActions = Boolean(
     data.primary_cta?.label || data.secondary_cta?.label,
   );
-  // "banner" (About): headline first, then a wide photo, always shown (a placeholder until one is set).
+  // "banner" (About): headline first, then a wide photo once one is set.
   const banner = variant === "banner";
   // "display" (home): the guide's 72px display size, allowed once per page and only above the fold.
   const display = variant === "display";
@@ -113,7 +113,7 @@ export function Hero({
   );
 }
 
-/** The wide About photo. With no upload yet it is a peach crossed tile that says what photo belongs here. */
+/** The wide About photo, with its caption over it. With no photo set it renders nothing, like the other hero variants. */
 function BannerPhoto({
   src,
   caption,
@@ -123,50 +123,19 @@ function BannerPhoto({
   caption: string;
   className?: string;
 }) {
-  const frame = "h-60 rounded-2xl lg:h-[460px] lg:rounded-[18px]";
+  if (!src) return null;
   return (
     <div className={cn("relative", className)}>
-      {src ? (
-        <Photo
-          src={src}
-          alt={caption}
-          sizes="(min-width:1280px) 1088px, 100vw"
-          priority
-          className={frame}
-        />
-      ) : (
-        <div
-          aria-hidden="true"
-          className={cn("overflow-hidden bg-orange-tint", frame)}
-        >
-          <svg
-            className="size-full text-orange-mid"
-            preserveAspectRatio="none"
-            viewBox="0 0 100 100"
-          >
-            {["0 0 100 100", "100 0 0 100"].map((d) => {
-              const [x1, y1, x2, y2] = d.split(" ");
-              return (
-                <line
-                  key={d}
-                  {...{ x1, y1, x2, y2 }}
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  vectorEffect="non-scaling-stroke"
-                />
-              );
-            })}
-          </svg>
-        </div>
-      )}
+      <Photo
+        src={src}
+        alt={caption}
+        sizes="(min-width:1280px) 1088px, 100vw"
+        priority
+        className="h-60 rounded-2xl lg:h-[460px] lg:rounded-[18px]"
+      />
       {caption && (
-        <span
-          className={cn(
-            "absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-lg bg-white/95 px-3 py-1.5 text-orange-dark lg:bottom-4 lg:left-4",
-            "text-[13px]",
-          )}
-        >
-          {src ? caption : `PHOTO · ${caption}`}
+        <span className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-lg bg-white/95 px-3 py-1.5 text-[13px] text-orange-dark lg:bottom-4 lg:left-4">
+          {caption}
         </span>
       )}
     </div>

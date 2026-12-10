@@ -88,6 +88,9 @@ describe("fixtures parse with their Zod schemas", () => {
     expect((await getFaqs("chefs")).audience).toBe("chefs");
     expect((await getLegal("terms")).title).toBe("Terms");
   });
+  it("legal text never shows admin notes: an all-placeholder fixture gives empty content", async () => {
+    expect((await getLegal("privacy")).content).toBe("");
+  });
 });
 
 describe("live client", () => {

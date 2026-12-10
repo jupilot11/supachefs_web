@@ -31,8 +31,10 @@ export function Wordmark({
         alt=""
         width={800}
         height={182}
+        // Rendered about 119px wide on phones, 132px on desktop (the guide's 120px minimum).
+        sizes="(min-width: 1024px) 132px, 120px"
         priority={tone === "orange"}
-        className="h-[22px] w-auto lg:h-[26px]"
+        className="h-[27px] w-auto lg:h-[30px]"
       />
     </Link>
   );

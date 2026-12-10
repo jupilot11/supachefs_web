@@ -12,8 +12,14 @@ describe("Photo preview", () => {
     expect(html).toContain('aria-label="View larger: Chef Maria cooking"');
   });
 
-  it("still names the button when the photo has no alt text", () => {
-    expect(render({ src: "/images/home.jpg", alt: "" })).toContain(
+  it('adds no button to a decorative photo (alt="")', () => {
+    expect(render({ src: "/images/home.jpg", alt: "" })).not.toContain(
+      "View larger",
+    );
+  });
+
+  it("still names the button when zoom is asked for without alt text", () => {
+    expect(render({ src: "/images/home.jpg", alt: "", zoom: true })).toContain(
       'aria-label="View larger: photo"',
     );
   });

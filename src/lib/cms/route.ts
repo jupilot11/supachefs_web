@@ -2,6 +2,7 @@ import "server-only";
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
+import { pageSeo } from "../seo";
 import { CmsError } from "./errors";
 import { getPage } from "./queries";
 import type { Page, PageSlug } from "./schemas";
@@ -22,15 +23,10 @@ export async function pageMetadata(
   path: string,
 ): Promise<Metadata> {
   const { seo } = await loadPage(slug);
-  return {
+  return pageSeo({
     title: seo.title,
     description: seo.description,
-    alternates: { canonical: path },
-    openGraph: {
-      title: seo.title,
-      description: seo.description,
-      url: path,
-      ...(seo.og_image_url && { images: [seo.og_image_url] }),
-    },
-  };
+    path,
+    image: seo.og_image_url,
+  });
 }

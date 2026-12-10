@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { IMAGE_CDN_HOSTS } from "./src/lib/image-hosts";
 
 // Same rule as fixturesEnabled() in src/lib/env.ts (a config file cannot import it).
 const fixtures =
@@ -25,7 +26,14 @@ const nextConfig: NextConfig = {
       headers: [
         {
           key: "Content-Security-Policy",
-          value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'",
+          value: [
+            "frame-ancestors 'self'",
+            "base-uri 'self'",
+            "object-src 'none'",
+            // Scripts only from this site and Cloudflare Turnstile. 'unsafe-inline' stays: Next's inline
+            // bootstrap scripts can't carry a nonce on static pages. Dev needs eval for React's tooling.
+            `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'"}`,
+          ].join("; "),
         },
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -46,12 +54,16 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   partialPrefetching: false,
   images: {
-    // next/image only serves hosts listed here: the API host, plus the CDN the API
-    // returns image URLs on (staging-cdn.supachefs.com, cdn.supachefs.com).
-    // shortcut: one-level wildcard on supachefs.com, narrow it if other subdomains host user content.
+    // AVIF first (smaller), WebP for browsers without it.
+    formats: ["image/avif", "image/webp"],
+    // next/image only serves hosts listed here: the API host, plus the exact CDN hosts the API returns
+    // image URLs on (src/lib/image-hosts.ts). Photos on any other host render unoptimized.
     remotePatterns: [
       new URL(`${apiBase}/**`),
-      { protocol: "https", hostname: "*.supachefs.com" },
+      ...IMAGE_CDN_HOSTS.map((hostname) => ({
+        protocol: "https" as const,
+        hostname,
+      })),
     ],
   },
   // Hostinger kills Turbopack's child-process pool during the Tailwind loader step ("node process exited

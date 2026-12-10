@@ -187,13 +187,40 @@
   animation: route-enter 0.2s var(--ease-out);
 }
 
-/* Motion fallbacks: reduced motion and no-JS show everything at once. */
+/* Scroll reveal (components/motion/reveal.tsx). Visible by default: a block starts hidden only once the <head>
+   script has put .js on <html>, and RevealObserver adds .in as it scrolls into view. No JS, a blocked bundle
+   (the boot script drops .js after 1.5 s) and reduced motion all show everything at once. */
+[data-reveal] {
+  transition:
+    opacity 0.4s var(--ease-out) var(--reveal-delay, 0s),
+    translate 0.4s var(--ease-out) var(--reveal-delay, 0s);
+}
+.js [data-reveal]:not(.in) {
+  opacity: 0;
+  translate: 0 16px;
+}
+[data-reveal-list] > [data-reveal]:nth-child(2) {
+  --reveal-delay: 0.08s;
+}
+[data-reveal-list] > [data-reveal]:nth-child(3) {
+  --reveal-delay: 0.16s;
+}
+[data-reveal-list] > [data-reveal]:nth-child(4) {
+  --reveal-delay: 0.24s;
+}
+[data-reveal-list] > [data-reveal]:nth-child(n + 5) {
+  --reveal-delay: 0.32s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .route-enter {
     animation: none;
   }
   [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
+    transition: none;
+  }
+  .js [data-reveal]:not(.in) {
+    opacity: 1;
+    translate: none;
   }
 }
