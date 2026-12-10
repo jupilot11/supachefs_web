@@ -24,6 +24,8 @@ export const settingsSchema = z.object({
     heard_from: z.array(z.string()),
   }),
   platform_fee_percent: z.number(),
+  // Admin-uploaded logo. Absent or empty means the bundled default.
+  logo_url: url.optional(),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 
@@ -32,7 +34,8 @@ export type Settings = z.infer<typeof settingsSchema>;
 const str = z.string();
 const image = z.string().nullish();
 const cta = z.object({ label: str, href });
-const nullableCta = cta.nullish();
+// The API once stored a button-less hero's CTA as "" instead of null; read it as no button.
+const nullableCta = z.preprocess((v) => (v === "" ? null : v), cta.nullish());
 
 export const heroSchema = z.object({
   eyebrow: str,
@@ -103,6 +106,10 @@ export const richTextSchema = z.object({
   eyebrow: str,
   title: str,
   paragraphs: z.array(str),
+  // Added after launch (the become-a-chef "apply" section shows it); older saved pages have no key.
+  image_url: image,
+  // The ticked list under the apply photo. Absent on older pages (the site then shows its own three), [] hides the list.
+  points: z.array(z.object({ title: str, body: str })).optional(),
 });
 
 export const earningsSchema = z.object({
@@ -224,6 +231,8 @@ export const topChefsSchema = z.object({
       image_url: photo,
       rating: z.number().nullable(),
       reviews: z.number(),
+      // The admin picked this chef: the row shows without the photos the automatic one needs
+      chosen: z.boolean().default(false),
     }),
   ),
 });

@@ -40,6 +40,17 @@ x-revalidate-secret: <SITE_REVALIDATE_SECRET>
 HMAC-SHA256 of `"<slug>|<exp>"` keyed with `SITE_PREVIEW_TOKEN`. It turns draft mode on for every page
 in that browser; `/api/draft?exit=1` turns it off.
 
+
+### Admin contract: become-a-chef "apply" section
+
+The form intro on `/become-a-chef` is a `rich_text` section with key `apply` on the `become-a-chef` page (see
+`website-plan/CONTRACT.md`). Data: `{ eyebrow, title, paragraphs[], image_url }`. In the Laravel admin it is the
+"Story text" block on the Become a Chef page, with a photo upload; fresh installs seed it and the
+`add_apply_section_to_become_a_chef` migration adds it to existing databases. `image_url` is optional: `null` or
+missing falls back to the bundled `/images/trust-and-safety.jpg`. The photo must be on a host allowed in
+`next.config.ts`. Draft content, including the photo, shows in preview (`/api/draft`) and goes live with the
+page's `page:become-a-chef` revalidation.
+
 ## Checks
 
 ```bash
@@ -53,8 +64,28 @@ CI (`.github/workflows/ci.yml`) runs all four.
 
 ## Deploying
 
-- Response headers are set in `next.config.ts` (CSP limited to `frame-ancestors 'self'`, `base-uri`,
-  `object-src`, plus `nosniff` and `Referrer-Policy`). Add the CMS admin origin to `frame-ancestors`
+- Response headers are set in `next.config.ts` (CSP: `frame-ancestors 'self'`, `base-uri`, `object-src`,
+  and `script-src` limited to this site plus `challenges.cloudflare.com` for Turnstile; plus `nosniff` and
+  `Referrer-Policy`). Add the CMS admin origin to `frame-ancestors`
   if the admin embeds previews. Set HSTS at the host or CDN.
-- The chef form forwards the leftmost `X-Forwarded-For` value to the API as `X-Client-IP`. Confirm how
-  your host treats that header before relying on per-IP rate limits.
+- The chef form forwards the visitor's IP to the API as `X-Client-IP` for the per-IP limit: the
+  rightmost `X-Forwarded-For` entry (the one the host's proxy appends; the leftmost is whatever the
+  browser sent). If the host or a CDN sets its own client-IP header (e.g. `cf-connecting-ip`,
+  `x-real-ip`), name it in `CLIENT_IP_HEADER` and it is used instead.
+
+### Hostinger (Node.js web app, supachefs.com)
+
+The site runs as a Node.js app, not static files: `/api/revalidate`, `/api/draft` and tag-based ISR need
+the server. Only `supachefs.com` moves; `waitlist.supachefs.com` stays on its PHP/HTML site.
+
+1. hPanel → Websites → Add website → Node.js Apps → import this GitHub repo (branch `main`).
+2. Framework Next.js, **Node.js 22**, build command `npm run build`, start command `npm start`
+   (Hostinger sets `PORT`; `next start` reads it).
+3. Environment variables: every row in the table above except the two `CMS_FIXTURES*` ones, which must
+   stay unset. `API_BASE_URL` must be the production Laravel API origin (build fails without it) and
+   `NEXT_PUBLIC_SITE_URL` must be `https://supachefs.com`. Public vars are inlined at build time, so
+   redeploy after changing them.
+4. Domains: attach `supachefs.com` to the Node.js app and enable SSL. Remove the old PHP site for
+   `supachefs.com` first (its `public_html` is what returns the 403). Do not touch the
+   `waitlist.supachefs.com` site.
+5. Point the CMS `SITE_*` secrets and its revalidate webhook at `https://supachefs.com/api/revalidate`.

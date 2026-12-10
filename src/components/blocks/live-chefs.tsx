@@ -1,6 +1,7 @@
 import { MapPin, Star } from "lucide-react";
 import { RevealItem, RevealList } from "@/components/motion/reveal";
 import { getTopChefs } from "@/lib/cms";
+import { isOptimizable } from "@/lib/image-hosts";
 import type { TopChef } from "@/lib/cms/schemas";
 import { Photo, Section, SectionHeader } from "./shared";
 
@@ -25,7 +26,8 @@ function ChefCard({ chef: c }: { chef: TopChef }) {
       {c.image_url ? (
         <Photo
           src={c.image_url}
-          unoptimized
+          // Resized by next/image on our CDN; a photo stored anywhere else loads as uploaded.
+          unoptimized={!isOptimizable(c.image_url)}
           alt={`${c.name}${c.area ? `, home chef in ${c.area}` : ""}`}
           sizes="(min-width:1024px) 272px, (min-width:640px) 42vw, 78vw"
           className="aspect-[4/3] w-full"
@@ -91,11 +93,15 @@ const MIN_WITH_PHOTO = 3;
 /**
  * The home page's chefs: the top 5 from the app (real names, areas, photos, ratings), not CMS copy.
  * Until at least three of them have a photo the whole section is left out: a lone test profile or a row of
- * initials tiles reads as fake proof for "a name and a face behind every dish".
+ * initials tiles reads as fake proof for "a name and a face behind every dish". Chefs the admin chose always show.
  */
 export async function LiveChefs({ id }: { id: string }) {
   const chefs = await getTopChefs();
-  if (chefs.filter((c) => c.image_url).length < MIN_WITH_PHOTO) return null;
+  if (
+    !chefs.some((c) => c.chosen) &&
+    chefs.filter((c) => c.image_url).length < MIN_WITH_PHOTO
+  )
+    return null;
 
   return (
     <Section id={id} inner="flex flex-col gap-6 lg:gap-10">

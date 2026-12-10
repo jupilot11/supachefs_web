@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import {
   hydrated,
   ROUTES,
@@ -71,13 +71,68 @@ test.describe("reduced motion", () => {
           .filter(
             (el) =>
               getComputedStyle(el).opacity !== "1" ||
-              getComputedStyle(el).transform !== "none",
+              getComputedStyle(el).transform !== "none" ||
+              getComputedStyle(el).translate !== "none",
           )
           .map((el) => el.className.slice(0, 60)),
       );
       expect(hidden).toEqual([]);
     });
   }
+});
+
+// W-01: the hidden state never ships in the server HTML. With no JavaScript, or with the bundle blocked or
+// still downloading, every section shows (the head script gives up after 1.5 s); with JavaScript the
+// sections start hidden and fade in as they scroll into view.
+test.describe("scroll reveal never hides content", () => {
+  // checkVisibility: an element inside a hidden ancestor (an unswapped Suspense segment) still reports opacity 1.
+  const hiddenCount = (page: Page) =>
+    page.evaluate(
+      () =>
+        [...document.querySelectorAll<HTMLElement>("[data-reveal]")].filter(
+          (el) =>
+            !el.checkVisibility({
+              opacityProperty: true,
+              visibilityProperty: true,
+            }),
+        ).length,
+    );
+
+  test("server HTML is complete: no Suspense segment waiting for a script", async ({
+    request,
+  }) => {
+    for (const route of ROUTES) {
+      const html = await (await request.get(route)).text();
+      expect(html, route).not.toContain('<template id="B:');
+    }
+  });
+
+  test.describe("JavaScript disabled", () => {
+    test.use({ javaScriptEnabled: false });
+    test("home: every section is visible", async ({ page }) => {
+      await page.goto("/");
+      expect(await page.locator("[data-reveal]").count()).toBeGreaterThan(5);
+      expect(await hiddenCount(page)).toBe(0);
+    });
+  });
+
+  test("bundle blocked: everything shows after the safety timeout", async ({
+    page,
+  }) => {
+    await page.route("**/_next/static/**/*.js", (r) => r.abort());
+    await page.goto("/");
+    await expect.poll(() => hiddenCount(page), { timeout: 3000 }).toBe(0);
+  });
+
+  test("JavaScript on: below-the-fold sections start hidden, then fade in", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await hydrated(page);
+    expect(await hiddenCount(page)).toBeGreaterThan(0);
+    await scrollThrough(page);
+    expect(await hiddenCount(page)).toBe(0);
+  });
 });
 
 test("desktop nav: How It Works dropdown opens by keyboard", async ({
@@ -89,7 +144,7 @@ test("desktop nav: How It Works dropdown opens by keyboard", async ({
   const trigger = page.getByRole("button", { name: "How It Works" });
   await trigger.focus();
   await page.keyboard.press("Enter");
-  const customers = page.getByRole("link", { name: /For Customers/ });
+  const customers = page.getByRole("link", { name: /For customers/i });
   await expect(customers).toBeVisible();
   await expect(
     page.getByText("Order homemade meals in five steps"),
@@ -101,10 +156,10 @@ test("desktop nav: How It Works dropdown opens by keyboard", async ({
   await expect(customers).toBeHidden();
   // and by mouse hover
   await trigger.hover();
-  await expect(page.getByRole("link", { name: /For Chefs/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /For chefs/i })).toBeVisible();
 });
 
-test("desktop: Download the App opens a popover with both badges", async ({
+test("desktop: Download the app opens a popover with both badges and the QR code", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== "desktop-1280");
@@ -121,7 +176,10 @@ test("desktop: Download the App opens a popover with both badges", async ({
   await expect(
     page.getByRole("link", { name: /Google Play/ }).first(),
   ).toBeVisible();
-  await expect(page.getByAltText(/QR code/)).toHaveCount(0);
+  // W-13: a desktop visitor scans the QR with their phone (it opens /download).
+  await expect(
+    page.getByRole("dialog").getByAltText(/QR code: scan with your phone/),
+  ).toBeVisible();
 });
 
 test("home: the chefs and reviews are the API's data, with the right sections in the right order", async ({
@@ -206,9 +264,7 @@ test("mobile nav: sheet menu opens and closes by keyboard", async ({
   await expect(
     dialog.getByRole("link", { name: "For Customers" }),
   ).toBeVisible();
-  await expect(
-    dialog.getByRole("link", { name: "Cook with us" }),
-  ).toBeVisible();
+  await expect(dialog.getByRole("link", { name: "Apply now" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(menu).toBeFocused();
@@ -329,6 +385,17 @@ test("/faqs: Start here opens that answer and keeps the Chefs tab", async ({
       expanded: true,
     }),
   ).toBeVisible();
+});
+
+test("become-a-chef: apply photo comes from the CMS section and sits beside the form", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "desktop-1280"); // the photo is hidden on phones
+  await page.goto("/become-a-chef");
+  await hydrated(page);
+  const photo = page.locator("#apply img");
+  await expect(photo).toBeVisible();
+  await expect(photo).toHaveAttribute("src", /trust-and-safety/);
 });
 
 test.describe("Become a Chef form", () => {

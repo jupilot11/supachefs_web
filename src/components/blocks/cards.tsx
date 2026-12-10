@@ -41,12 +41,12 @@ function Grid({ id, data }: Props) {
             className="flex gap-3.5 rounded-xl border border-sand-light bg-white p-4 shadow-xs lg:flex-col lg:rounded-[14px] lg:p-7"
           >
             {i.icon && (
-              <span className="grid size-10 flex-none place-items-center rounded-xl bg-orange-tint text-orange-dark lg:size-12">
+              <span className="grid size-10 flex-none place-items-center rounded-xl bg-orange-tint text-brand lg:size-12">
                 <CmsIcon name={i.icon} className="size-5 lg:size-6" />
               </span>
             )}
             <div className="flex flex-col gap-1 lg:gap-3.5">
-              <h3 className="text-base font-bold text-primary lg:text-xl">
+              <h3 className="text-base font-bold text-primary lg:text-2xl">
                 {i.title}
               </h3>
               <p className="text-sm leading-[1.55] text-secondary lg:text-base lg:leading-[1.7]">
@@ -112,7 +112,7 @@ function Checklist({ id, data }: Props) {
         {link && (
           <a
             href={link.href}
-            className="order-4 inline-flex min-h-11 items-center self-start text-[15px] font-semibold text-primary hover:underline lg:col-start-2"
+            className="order-4 inline-flex min-h-11 items-center self-start text-base font-semibold text-primary hover:underline lg:col-start-2"
           >
             {link.label}
           </a>
@@ -153,7 +153,7 @@ function Numbered({ id, data }: Props) {
               {String(n + 1).padStart(2, "0")}
             </Eyebrow>
             <div className="flex flex-col gap-0.5">
-              <h3 className="text-[17px] font-bold text-primary lg:text-xl">
+              <h3 className="text-lg font-bold text-primary lg:text-2xl">
                 {i.title}
               </h3>
               <p className="text-secondary">{i.body}</p>

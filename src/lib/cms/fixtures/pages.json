@@ -3,8 +3,8 @@
     "slug": "home",
     "title": "Home",
     "seo": {
-      "title": "SupaChefs: homemade meals from home chefs in Cebu",
-      "description": "Real meals from home chefs in Lahug, Mandaue, Talamban and Banilad. Every dish has a name and a face behind it.",
+      "title": "Homemade meals from verified home cooks in Cebu",
+      "description": "Order homemade meals from home cooks in Lahug, Mandaue, Talamban and Banilad. Every chef passes an ID check, a call and a kitchen visit first.",
       "og_image_url": null
     },
     "sections": [
@@ -16,15 +16,15 @@
           "title": "Food that tastes like home, cooked by your neighbors.",
           "body": "Real meals from home chefs in Lahug, Mandaue, Talamban and Banilad. Every chef is verified: an ID check, a call with our team and a kitchen visit before they go live.",
           "primary_cta": {
-            "label": "Download the App",
+            "label": "Download the app",
             "href": "#download"
           },
           "secondary_cta": {
-            "label": "Cook with us",
+            "label": "Become a chef",
             "href": "/become-a-chef"
           },
           "image_url": null,
-          "image_caption": "Nena · Talamban · cooking humba today"
+          "image_caption": ""
         }
       },
       {
@@ -176,7 +176,7 @@
           "title": "Your neighbors already love your cooking.",
           "body": "Sell what you already cook, on your own schedule. Start with a few orders a week and pause anytime.",
           "primary_cta": {
-            "label": "Become a Chef",
+            "label": "Become a chef",
             "href": "/become-a-chef"
           },
           "secondary_cta": {
@@ -193,7 +193,7 @@
           "title": "Your next homemade meal is a tap away.",
           "body": "Free on iPhone and Android. Browse chefs near you, order, and pay with GCash, Maya or card.",
           "primary_cta": {
-            "label": "Download the App",
+            "label": "Download the app",
             "href": "#download"
           },
           "secondary_cta": null
@@ -206,7 +206,7 @@
     "slug": "how-it-works-customers",
     "title": "How It Works: For Customers",
     "seo": {
-      "title": "How SupaChefs works for customers",
+      "title": "How it works for customers",
       "description": "Find a home chef near you, order and pay in the app, then pick up or get it delivered. Five easy steps.",
       "og_image_url": null
     },
@@ -219,7 +219,7 @@
           "title": "Homemade food, ordered in five easy steps.",
           "body": "No more scrolling Facebook posts and waiting for a reply. Find a chef, order, and eat.",
           "primary_cta": {
-            "label": "Download the App",
+            "label": "Download the app",
             "href": "#download"
           },
           "secondary_cta": {
@@ -356,10 +356,10 @@
         "type": "cta",
         "data": {
           "eyebrow": "Hungry yet?",
-          "title": "Nena, Jose and Dodong are cooking today.",
+          "title": "Home cooks near you are cooking today.",
           "body": "",
           "primary_cta": {
-            "label": "Download the App",
+            "label": "Download the app",
             "href": "#download"
           },
           "secondary_cta": {
@@ -375,7 +375,7 @@
     "slug": "how-it-works-chefs",
     "title": "How It Works: For Chefs",
     "seo": {
-      "title": "How SupaChefs works for chefs",
+      "title": "How it works for chefs",
       "description": "Sell the food you already cook, from your own kitchen, on your own schedule. No minimums. Pause whenever life gets busy.",
       "og_image_url": null
     },
@@ -388,7 +388,7 @@
           "title": "You cook. We handle the rest.",
           "body": "Sell the food you already cook, from your own kitchen, on your own schedule. No minimums. Pause whenever life gets busy.",
           "primary_cta": {
-            "label": "Become a Chef",
+            "label": "Become a chef",
             "href": "/become-a-chef"
           },
           "secondary_cta": {
@@ -538,11 +538,11 @@
           "title": "Ready to try? Start small.",
           "body": "No commitment until you say go.",
           "primary_cta": {
-            "label": "Become a Chef",
+            "label": "Become a chef",
             "href": "/become-a-chef"
           },
           "secondary_cta": {
-            "label": "Just hungry? Download the App →",
+            "label": "Just hungry? Download the app →",
             "href": "#download"
           }
         }
@@ -554,7 +554,7 @@
     "slug": "become-a-chef",
     "title": "Become a Chef",
     "seo": {
-      "title": "Become a SupaChefs home chef",
+      "title": "Become a home chef",
       "description": "No minimum orders. No pressure. Cook 5 plates a week or 50, and pause whenever life gets busy. Apply in 10 minutes.",
       "og_image_url": null
     },
@@ -567,7 +567,7 @@
           "title": "Start small. Cook when you can.",
           "body": "No minimum orders. No pressure. Cook 5 plates a week or 50, and pause whenever life gets busy. You set the pace. Our Cebu team helps you start.",
           "primary_cta": {
-            "label": "Apply Here",
+            "label": "Apply now",
             "href": "#apply"
           },
           "secondary_cta": {
@@ -663,6 +663,32 @@
         }
       },
       {
+        "key": "apply",
+        "type": "rich_text",
+        "data": {
+          "eyebrow": "Application",
+          "title": "Tell us about you and your cooking",
+          "paragraphs": [
+            "No essays, no menus yet. Just enough for us to call you. A real person from our Cebu team reads every application."
+          ],
+          "image_url": "/images/trust-and-safety.jpg",
+          "points": [
+            {
+              "title": "A 10-minute form",
+              "body": "Rough answers are fine. You can change them anytime."
+            },
+            {
+              "title": "We text you within 3 days",
+              "body": "Then a short, friendly call. No test."
+            },
+            {
+              "title": "No commitment",
+              "body": "Applying doesn’t commit you to anything."
+            }
+          ]
+        }
+      },
+      {
         "key": "faq",
         "type": "faq_preview",
         "data": {
@@ -678,7 +704,7 @@
     "slug": "about",
     "title": "About",
     "seo": {
-      "title": "About SupaChefs",
+      "title": "About us",
       "description": "The best food in Cebu was always in someone's home. Meet the people building SupaChefs.",
       "og_image_url": null
     },
@@ -764,11 +790,11 @@
           "title": "Come eat with us. Or cook with us.",
           "body": "Hungry for home cooking? Find a chef near you. Love to cook? Start small, on your own schedule.",
           "primary_cta": {
-            "label": "Download the App",
+            "label": "Download the app",
             "href": "#download"
           },
           "secondary_cta": {
-            "label": "Become a Chef",
+            "label": "Become a chef",
             "href": "/become-a-chef"
           }
         }

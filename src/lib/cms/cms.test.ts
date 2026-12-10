@@ -19,12 +19,62 @@ describe("fixtures parse with their Zod schemas", () => {
   it("settings", () => {
     expect(settingsSchema.safeParse(settingsFixture).success).toBe(true);
   });
+  it("settings logo_url: absent or empty is no logo, https is kept, other schemes are rejected", () => {
+    const parse = (logo_url?: string | null) =>
+      settingsSchema.safeParse({ ...settingsFixture, logo_url });
+    expect(parse(undefined).data?.logo_url).toBeUndefined();
+    expect(parse("").data?.logo_url).toBeNull();
+    expect(parse(null).data?.logo_url).toBeNull();
+    expect(parse("https://cdn.supachefs.com/logo.png").data?.logo_url).toBe(
+      "https://cdn.supachefs.com/logo.png",
+    );
+    expect(parse("javascript:alert(1)").success).toBe(false);
+  });
   it.each(PAGE_SLUGS)("page %s", (slug) => {
     const r = pageSchema.safeParse(pageFixtures[slug]);
     expect(r.error?.message).toBeUndefined();
     expect(r.data?.slug).toBe(slug);
     // every fixture section is a known block (none fell through as unknown)
     expect(r.data?.sections.length).toBeGreaterThan(0);
+  });
+  it("rich_text image_url: a photo, null and absent all parse", () => {
+    const parse = (extra: object) =>
+      pageSchema.safeParse({
+        ...pageFixtures["become-a-chef"],
+        sections: [
+          {
+            key: "apply",
+            type: "rich_text",
+            data: { eyebrow: "", title: "T", paragraphs: [], ...extra },
+          },
+        ],
+      });
+    const photo = "https://cdn.supachefs.com/site/kitchen.jpg";
+    const first = (r: ReturnType<typeof parse>) =>
+      (r.data?.sections[0].data as { image_url?: string | null }).image_url;
+    expect(first(parse({ image_url: photo }))).toBe(photo);
+    expect(first(parse({ image_url: null }))).toBeNull();
+    expect(first(parse({}))).toBeUndefined();
+  });
+  it("rich_text points: a list, an empty list and no key parse; a malformed point does not", () => {
+    const parse = (extra: object) =>
+      pageSchema.safeParse({
+        ...pageFixtures["become-a-chef"],
+        sections: [
+          {
+            key: "apply",
+            type: "rich_text",
+            data: { eyebrow: "", title: "T", paragraphs: [], ...extra },
+          },
+        ],
+      });
+    const points = (r: ReturnType<typeof parse>) =>
+      (r.data?.sections[0].data as { points?: unknown[] }).points;
+    const one = [{ title: "Free", body: "No fee." }];
+    expect(points(parse({ points: one }))).toEqual(one);
+    expect(points(parse({ points: [] }))).toEqual([]);
+    expect(points(parse({}))).toBeUndefined();
+    expect(parse({ points: [{ title: "No body" }] }).success).toBe(false);
   });
   it.each(["customers", "chefs"] as const)("faqs %s", (a) => {
     expect(faqsSchema.safeParse(faqFixtures[a]).success).toBe(true);
@@ -37,6 +87,9 @@ describe("fixtures parse with their Zod schemas", () => {
     expect((await getPage("home")).slug).toBe("home");
     expect((await getFaqs("chefs")).audience).toBe("chefs");
     expect((await getLegal("terms")).title).toBe("Terms");
+  });
+  it("legal text never shows admin notes: an all-placeholder fixture gives empty content", async () => {
+    expect((await getLegal("privacy")).content).toBe("");
   });
 });
 
@@ -69,6 +122,19 @@ describe("live client", () => {
       }),
     );
     await expect(getPage("home")).rejects.toMatchObject({ kind: "parse" });
+  });
+
+  it('reads a hero CTA sent as "" as no button, but still rejects a bad one', async () => {
+    const [first] = pageFixtures.about.sections;
+    const hero = (primary_cta: unknown) => [
+      { ...first, data: { ...(first.data as object), primary_cta } },
+    ];
+    live(async () => json({ ...pageFixtures.about, sections: hero("") }));
+    const page = await getPage("about");
+    expect(page.sections[0].data).toMatchObject({ primary_cta: null });
+
+    live(async () => json({ ...pageFixtures.about, sections: hero("Go") }));
+    await expect(getPage("about")).rejects.toMatchObject({ kind: "parse" });
   });
 
   it("throws CmsError(http) with the status, and flags 404", async () => {

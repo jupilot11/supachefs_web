@@ -56,6 +56,7 @@ export function Turnstile({
   const widget = useRef<string | undefined>(undefined);
   // The script is blocked by some content blockers and privacy browsers; say so and let people retry.
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -70,6 +71,7 @@ export function Turnstile({
             sitekey: siteKey,
             theme: "light",
           });
+          setReady(true);
         })
         .catch(() => {
           if (!cancelled) setFailed(true);
@@ -99,7 +101,18 @@ export function Turnstile({
 
   return (
     <>
-      <div ref={box} className="min-h-[65px]" />
+      <div className="relative min-h-[65px]">
+        {/* Cloudflare draws its widget into the box; until then the slot says what it is waiting for. */}
+        {!ready && !failed && (
+          <p
+            role="status"
+            className="absolute inset-0 flex items-center text-sm text-secondary"
+          >
+            Loading security check…
+          </p>
+        )}
+        <div ref={box} className="min-h-[65px]" />
+      </div>
       {failed && (
         <div
           role="alert"

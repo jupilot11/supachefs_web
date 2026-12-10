@@ -27,26 +27,32 @@ import { Wordmark } from "./wordmark";
 const hiw = [
   {
     href: "/how-it-works/customers",
-    label: "For Customers",
+    label: "For customers",
     blurb: "Order homemade meals in five steps",
   },
   {
     href: "/how-it-works/chefs",
-    label: "For Chefs",
+    label: "For chefs",
     blurb: "Cook from home, on your own schedule",
   },
 ];
 
 const topLinks = [
-  { href: "/become-a-chef", label: "Become a Chef" },
+  { href: "/become-a-chef", label: "Become a chef" },
   { href: "/about", label: "About" },
   { href: "/faqs", label: "FAQs" },
 ];
 
 const itemClass =
-  "relative inline-flex h-11 items-center rounded-none border-b-2 border-transparent bg-transparent px-0 text-[15px] font-medium text-primary hover:bg-transparent focus:bg-transparent aria-[current=page]:border-brand data-popup-open:bg-transparent";
+  "relative inline-flex h-11 items-center rounded-none border-b-2 border-transparent bg-transparent px-0 text-base font-medium text-primary hover:bg-transparent focus:bg-transparent aria-[current=page]:border-brand data-popup-open:bg-transparent";
 
-export function Nav({ store }: { store: Settings["store"] }) {
+export function Nav({
+  store,
+  logoUrl,
+}: {
+  store: Settings["store"];
+  logoUrl?: string | null;
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const current = (href: string) =>
@@ -60,7 +66,7 @@ export function Nav({ store }: { store: Settings["store"] }) {
   return (
     <header className="sticky top-0 z-30 border-b border-sand-light bg-white/92 backdrop-blur-lg">
       <div className="mx-auto flex h-[62px] max-w-[1440px] items-center gap-2.5 pr-3.5 pl-5 lg:h-[84px] lg:gap-11 lg:px-12">
-        <Wordmark className="flex-1 lg:flex-none" />
+        <Wordmark className="flex-1 lg:flex-none" logoUrl={logoUrl} />
 
         <NavigationMenu
           aria-label="Main"
@@ -83,7 +89,7 @@ export function Nav({ store }: { store: Settings["store"] }) {
                   pathname.startsWith("/how-it-works") && "border-brand",
                 )}
               >
-                How It Works
+                How it works
               </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="flex w-[310px] flex-col gap-0.5 p-1">
@@ -118,19 +124,23 @@ export function Nav({ store }: { store: Settings["store"] }) {
           </NavigationMenuList>
         </NavigationMenu>
 
+        {/* ml-auto: the menu is only as wide as its links (max-w-max), so the action is pushed to the right edge */}
         {chefSide ? (
           <Link
             href={onApply ? "#apply" : "/become-a-chef#apply"}
-            className={cn(buttonVariants({ size: "default" }), "lg:px-5")}
+            className={cn(
+              buttonVariants({ size: "default" }),
+              "lg:ml-auto lg:px-5",
+            )}
           >
             Apply now
           </Link>
         ) : (
           <DownloadButton
             store={store}
-            label="Download the App"
+            label="Download the app"
             size="default"
-            className="whitespace-nowrap lg:px-5"
+            className="whitespace-nowrap lg:ml-auto lg:px-5"
           />
         )}
 
@@ -153,7 +163,7 @@ export function Nav({ store }: { store: Settings["store"] }) {
               <MobileLink href="/" onNavigate={() => setOpen(false)}>
                 Home
               </MobileLink>
-              <span className="pt-4 pb-1 text-xs font-semibold tracking-[0.1em] text-secondary uppercase">
+              <span className="caps-label pt-4 pb-1 text-secondary">
                 How it works
               </span>
               {hiw.map((l) => (
@@ -176,14 +186,14 @@ export function Nav({ store }: { store: Settings["store"] }) {
                 </MobileLink>
               ))}
               <Link
-                href="/become-a-chef"
+                href={onApply ? "#apply" : "/become-a-chef#apply"}
                 onClick={() => setOpen(false)}
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
                   "mt-5 h-12",
                 )}
               >
-                Cook with us
+                Apply now
               </Link>
             </nav>
           </SheetContent>

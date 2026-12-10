@@ -17,10 +17,10 @@ export function Quote({ id, data }: { id: string; data: BlockData<"quote"> }) {
           “
         </span>
         <figure className="flex flex-col gap-5 lg:items-center lg:gap-7">
-          <blockquote className="max-w-[860px] font-serif text-2xl leading-[1.35] font-normal tracking-[-0.01em] text-balance text-primary italic lg:text-[40px] lg:leading-[1.25]">
+          <blockquote className="max-w-[860px] font-serif text-2xl leading-[1.4] font-normal text-balance text-primary italic lg:text-[28px]">
             <p>{data.text}</p>
           </blockquote>
-          <figcaption className="flex items-center gap-3 text-left text-sm lg:gap-3.5 lg:text-[15px]">
+          <figcaption className="flex items-center gap-3 text-left text-sm lg:gap-3.5 lg:text-base">
             <span
               aria-hidden="true"
               className="size-11 flex-none rounded-full bg-orange-mid lg:size-[52px]"

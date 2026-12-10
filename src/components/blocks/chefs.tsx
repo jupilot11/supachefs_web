@@ -19,7 +19,7 @@ export function Chefs({ id, data }: { id: string; data: BlockData<"chefs"> }) {
               sizes="(min-width:1024px) 360px, 100vw"
               className="h-48 rounded-xl"
             />
-            <h3 className="text-xl font-bold text-primary">
+            <h3 className="text-2xl font-bold text-primary">
               {c.name}{" "}
               <span className="text-base font-medium text-secondary">
                 · {c.area}

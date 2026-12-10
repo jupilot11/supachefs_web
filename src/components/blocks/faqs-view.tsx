@@ -1,14 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { buttonVariants } from "@/components/ui/button";
-import { DownloadButton } from "@/components/layout/download-button";
 import { cn } from "cn";
-import type { Audience, Faqs, Settings } from "@/lib/cms/schemas";
+import type { Audience, Faqs } from "@/lib/cms/schemas";
 import { FaqAccordion } from "./faq-accordion";
 import { filterGroups, START_HERE, startPicks } from "./faq-search";
 
@@ -31,28 +29,18 @@ function setTab(next: Audience) {
 }
 
 const label: Record<Audience, string> = {
-  customers: "For Customers",
-  chefs: "For Chefs",
+  customers: "For customers",
+  chefs: "For chefs",
 };
 const intro: Record<Audience, string> = {
   customers:
     "Straight answers about ordering, paying and how we check every chef.",
   chefs: "Straight answers about starting, earning and running your kitchen.",
 };
-const closing: Record<Audience, string> = {
-  customers: "Ready to eat?",
-  chefs: "Ready to cook?",
-};
 const count = (groups: { items: unknown[] }[]) =>
   groups.reduce((n, g) => n + g.items.length, 0);
 
-export function FaqsView({
-  data,
-  settings,
-}: {
-  data: Record<Audience, Faqs>;
-  settings: Settings;
-}) {
+export function FaqsView({ data }: { data: Record<Audience, Faqs> }) {
   const tab = useSyncExternalStore<Audience>(
     subscribe,
     readHash,
@@ -66,8 +54,6 @@ export function FaqsView({
   const [pick, setPick] = useState<{ tab: Audience; id: string | null } | null>(
     null,
   );
-  const { contact, store } = settings;
-
   const query = search.tab === tab ? search.q : "";
   const visible = filterGroups(data[tab].groups, query);
   const total = count(visible);
@@ -112,34 +98,32 @@ export function FaqsView({
       onValueChange={(v) => switchTo(v as Audience)}
       className="gap-0"
     >
-      <section
-        className={cn(
-          "py-10 transition-colors duration-300 lg:py-16",
-          tab === "chefs"
-            ? "bg-charcoal text-off-white"
-            : "bg-orange-dark text-white",
-        )}
-      >
-        <div className="container-page flex flex-wrap items-end gap-x-16 gap-y-10">
-          <div className="flex min-w-0 flex-[999_1_26rem] flex-col gap-6">
-            <h1 className="text-[clamp(44px,8.4vw,112px)] leading-[0.94] font-extrabold tracking-[-0.045em] text-balance">
+      <section className="py-12 lg:py-[72px]">
+        <div className="container-page flex flex-wrap items-center gap-x-16 gap-y-10">
+          <div className="flex min-w-0 flex-[1_1_28rem] flex-col gap-4 lg:gap-5">
+            <span className="caps-label block text-orange-dark">
+              Help · FAQs
+            </span>
+            <h1 className="max-w-4xl text-[36px] leading-[1.08] font-extrabold tracking-[-0.025em] text-balance text-primary lg:text-5xl lg:leading-[1.1] lg:tracking-[-1px]">
               Questions, answered.
             </h1>
-            <p className="max-w-[44ch] text-lg text-pretty">{intro[tab]}</p>
+            <p className="max-w-[520px] text-secondary lg:text-lg">
+              {intro[tab]}
+            </p>
 
-            <TabsList className="h-auto w-fit flex-wrap gap-2 bg-transparent p-0">
+            <TabsList className="mt-1.5 h-auto! w-fit flex-wrap gap-2.5 bg-transparent p-0 lg:gap-3.5">
               {(["customers", "chefs"] as const).map((a) => (
                 <TabsTrigger
                   key={a}
                   value={a}
-                  className="h-12 flex-none rounded-full border-2 border-current/75 px-6 text-base font-bold text-white hover:text-white focus-visible:ring-0 data-active:border-off-white data-active:bg-off-white data-active:text-charcoal data-active:shadow-none"
+                  className="h-[50px] flex-none rounded-[10px] border-[1.5px] border-brand px-6 text-base font-bold tracking-[-0.01em] text-orange-dark hover:bg-orange-wash hover:text-orange-dark md:h-[54px] md:text-base data-active:border-orange-dark data-active:bg-orange-dark data-active:text-white data-active:shadow-none data-active:hover:bg-orange-dark data-active:hover:text-white"
                 >
                   {label[a]}
                 </TabsTrigger>
               ))}
             </TabsList>
 
-            <div>
+            <div className="max-w-[520px]">
               <label htmlFor="faq-search" className="sr-only">
                 Search the questions
               </label>
@@ -155,20 +139,23 @@ export function FaqsView({
                   value={query}
                   onChange={(e) => type(e.target.value)}
                   placeholder="Search “pay”, “delivery”…"
-                  className="h-[60px] rounded-[14px] border-2 border-transparent bg-white pr-14 pl-14 text-[17px] font-semibold text-primary placeholder:font-medium placeholder:text-secondary focus-visible:border-transparent focus-visible:ring-0 md:text-[17px] [&::-webkit-search-cancel-button]:hidden"
+                  className="h-14 rounded-xl border-[1.5px] bg-white pr-14 pl-[52px] text-lg font-medium text-primary placeholder:text-secondary md:text-lg [&::-webkit-search-cancel-button]:hidden"
                 />
                 {query && (
                   <button
                     type="button"
                     aria-label="Clear search"
                     onClick={() => type("")}
-                    className="absolute top-1/2 right-1.5 grid size-12 -translate-y-1/2 place-items-center rounded-xl text-primary hover:bg-orange-tint"
+                    className="absolute top-1/2 right-1.5 grid size-11 -translate-y-1/2 place-items-center rounded-xl text-primary hover:bg-orange-tint"
                   >
                     <X aria-hidden="true" className="size-5" />
                   </button>
                 )}
               </div>
-              <p aria-live="polite" className="mt-3 text-sm font-semibold">
+              <p
+                aria-live="polite"
+                className="mt-2.5 text-sm font-semibold text-secondary"
+              >
                 {query
                   ? `${total} ${total === 1 ? "result" : "results"} for “${query.trim()}”`
                   : `${total} questions`}
@@ -177,21 +164,23 @@ export function FaqsView({
           </div>
 
           {picks.length > 0 && (
-            <div className="flex min-w-0 flex-[1_1_20rem] flex-col gap-2.5">
-              <h2 className="mb-1 text-xl font-extrabold">Start here</h2>
+            <div className="flex min-w-0 flex-[1_1_22rem] flex-col gap-3 rounded-2xl bg-orange-wash p-6 lg:rounded-[18px] lg:p-7">
+              <h2 className="mb-1 text-2xl font-extrabold tracking-[-0.015em] text-primary">
+                Start here
+              </h2>
               {picks.map((p) => (
                 <button
                   key={p.id}
                   type="button"
                   onClick={() => startHere(String(p.id))}
-                  className="flex min-h-14 items-center justify-between gap-4 rounded-2xl bg-white/15 px-5 py-4 text-left text-[19px] leading-snug font-bold transition-colors hover:bg-white/25"
+                  className="flex min-h-[60px] items-center justify-between gap-4 rounded-[14px] bg-white py-3.5 pr-4 pl-5 text-left text-lg leading-snug font-bold text-primary transition-colors hover:bg-orange-tint"
                 >
                   {p.question}
                   <span
                     aria-hidden="true"
-                    className="grid size-10 flex-none place-items-center rounded-full bg-off-white text-charcoal"
+                    className="grid size-9 flex-none place-items-center rounded-full bg-orange-tint text-orange-dark"
                   >
-                    <ArrowRight className="size-5" />
+                    <ArrowRight className="size-[18px]" />
                   </span>
                 </button>
               ))}
@@ -204,7 +193,14 @@ export function FaqsView({
         // A panel that is animating out keeps its own audience's questions, not the new tab's
         const groups = a === tab ? visible : data[a].groups;
         return (
-          <TabsContent key={a} value={a} className="py-10 lg:py-16">
+          // keepMounted: the other audience's panel stays in the HTML (hidden), so every question the
+          // FAQPage structured data lists is on the page.
+          <TabsContent
+            key={a}
+            value={a}
+            keepMounted
+            className="bg-subtle py-10 lg:py-[88px]"
+          >
             <div className="container-page grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-16">
               {groups.length > 0 && (
                 <>
@@ -214,7 +210,7 @@ export function FaqsView({
                         <a
                           key={g.topic}
                           href={`#${anchor(a, g.topic)}`}
-                          className="flex min-h-12 items-center gap-3 text-xl font-bold text-primary hover:text-orange-dark"
+                          className="flex min-h-12 items-center gap-3 text-lg font-bold text-primary hover:text-orange-dark"
                         >
                           <span
                             aria-hidden="true"
@@ -255,7 +251,7 @@ export function FaqsView({
                     id={anchor(a, g.topic)}
                     className="scroll-mt-28"
                   >
-                    <h2 className="mb-5 text-[32px] leading-[1.05] font-extrabold tracking-[-0.03em] text-primary lg:text-[40px]">
+                    <h2 className="mb-5 text-2xl leading-[1.15] font-extrabold tracking-[-0.025em] text-primary lg:text-4xl">
                       {g.topic}
                     </h2>
                     <FaqAccordion
@@ -270,8 +266,8 @@ export function FaqsView({
                   </div>
                 ))}
                 {groups.length === 0 && (
-                  <div className="flex flex-col items-start gap-4 rounded-2xl bg-subtle p-6 lg:p-10">
-                    <h2 className="text-[28px] leading-[1.1] font-extrabold tracking-[-0.02em] text-primary lg:text-4xl">
+                  <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-white p-6 lg:rounded-[18px] lg:p-10">
+                    <h2 className="text-2xl leading-[1.1] font-extrabold tracking-[-0.02em] text-primary lg:text-4xl">
                       Nothing matches “{query.trim()}”.
                     </h2>
                     <p className="max-w-[52ch] text-lg text-subhead">
@@ -307,73 +303,6 @@ export function FaqsView({
           </TabsContent>
         );
       })}
-
-      <section className="bg-charcoal py-12 text-off-white lg:py-20">
-        <div className="container-page flex flex-wrap items-end justify-between gap-x-16 gap-y-10">
-          <div className="flex min-w-0 flex-[999_1_24rem] flex-col gap-5">
-            <h2 className="max-w-[16ch] text-[clamp(34px,4.2vw,56px)] leading-[1.02] font-extrabold tracking-[-0.035em] text-balance">
-              Still have a question? Ask a real person.
-            </h2>
-            <p className="max-w-[44ch] text-lg text-orange-tint">
-              Our team is in Cebu and replies within the day.
-            </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              {contact.email && (
-                <a
-                  href={`mailto:${contact.email}`}
-                  className={buttonVariants({ variant: "inverse", size: "lg" })}
-                >
-                  Email {contact.email}
-                </a>
-              )}
-              {contact.messenger_url && (
-                <a
-                  href={contact.messenger_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center font-bold text-orange-tint underline underline-offset-4 hover:text-white"
-                >
-                  Message us on Facebook
-                </a>
-              )}
-            </div>
-          </div>
-          <div className="flex min-w-0 flex-[1_1_18rem] flex-col items-start gap-2">
-            <b className="text-xl font-extrabold">{closing[tab]}</b>
-            {tab === "customers" ? (
-              <>
-                <DownloadButton
-                  store={store}
-                  label="Download the App"
-                  size="lg"
-                  variant="inverse"
-                />
-                <Link
-                  href="/become-a-chef"
-                  className="inline-flex min-h-11 items-center font-bold text-orange-tint underline underline-offset-4 hover:text-white"
-                >
-                  Love to cook? Become a Chef
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link
-                  href="/become-a-chef"
-                  className={buttonVariants({ variant: "inverse", size: "lg" })}
-                >
-                  Become a Chef
-                </Link>
-                <DownloadButton
-                  store={store}
-                  label="Just hungry? Download the App"
-                  variant="link"
-                  className="text-orange-tint underline underline-offset-4 hover:text-white"
-                />
-              </>
-            )}
-          </div>
-        </div>
-      </section>
     </Tabs>
   );
 }
