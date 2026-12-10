@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { getSettings } from "@/lib/cms";
 import { env } from "@/lib/env";
+import { clientIpFrom } from "./client-ip";
 import {
   MESSAGES,
   parseChefLead,
@@ -43,9 +44,7 @@ export async function submitChefLead(
   }
 
   const e = env();
-  // Leftmost x-forwarded-for is the visitor; Laravel trusts it only with our secret.
-  const forwarded = (await headers()).get("x-forwarded-for") ?? "";
-  const clientIp = forwarded.split(",")[0]?.trim() ?? "";
+  const clientIp = clientIpFrom(await headers(), e.CLIENT_IP_HEADER);
 
   let res: Response;
   try {
@@ -68,12 +67,10 @@ export async function submitChefLead(
   if (res.status === 201) return { status: "success" };
   if (res.status === 429) return error(MESSAGES.rateLimited);
   if (res.status === 422) {
+    // Laravel's own message ("The given data was invalid.") is developer text: show ours plus the field errors.
     const body = laravelErrors.safeParse(await res.json().catch(() => null));
     const errs = body.success ? body.data.errors : undefined;
-    return error(
-      (body.success && body.data.message) || MESSAGES.invalid,
-      errs ?? { _form: [MESSAGES.invalid] },
-    );
+    return error(MESSAGES.invalid, errs ?? { _form: [MESSAGES.invalid] });
   }
   // 5xx, 503 (Turnstile unreachable) and anything unexpected.
   return error(MESSAGES.network);

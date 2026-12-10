@@ -1,8 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+// The visitor typed the first entry (spoofable); the host's proxy appended the last one.
+const requestHeaders = vi.hoisted(() => ({
+  value: {
+    "x-forwarded-for": "1.2.3.4, 203.0.113.9",
+    "cf-connecting-ip": "198.51.100.7",
+  } as Record<string, string>,
+}));
 vi.mock("next/headers", () => ({
-  headers: async () =>
-    new Headers({ "x-forwarded-for": "203.0.113.9, 10.0.0.1" }),
+  headers: async () => new Headers(requestHeaders.value),
 }));
 
 import { submitChefLead } from "./action";
@@ -83,7 +89,7 @@ const respond = (status: number, body: unknown = {}) =>
 describe("submitChefLead", () => {
   beforeEach(() => vi.unstubAllGlobals());
 
-  it("201 -> success, with secret and leftmost client IP", async () => {
+  it("201 -> success, with secret and the proxy-appended (rightmost) client IP", async () => {
     const f = respond(201, { id: 12 });
     vi.stubGlobal("fetch", f);
     expect(await submitChefLead(idle, form())).toEqual({ status: "success" });
@@ -98,17 +104,32 @@ describe("submitChefLead", () => {
     });
   });
 
-  it("422 -> Laravel errors mapped onto fields", async () => {
+  it("CLIENT_IP_HEADER names a header the host sets: it wins over X-Forwarded-For", async () => {
+    process.env.CLIENT_IP_HEADER = "cf-connecting-ip";
+    try {
+      const f = respond(201, { id: 13 });
+      vi.stubGlobal("fetch", f);
+      await submitChefLead(idle, form());
+      const [, init] = f.mock.calls[0] as unknown as [URL, RequestInit];
+      expect((init.headers as Record<string, string>)["X-Client-IP"]).toBe(
+        "198.51.100.7",
+      );
+    } finally {
+      delete process.env.CLIENT_IP_HEADER;
+    }
+  });
+
+  it("422 -> Laravel errors mapped onto fields, never Laravel's own banner text", async () => {
     vi.stubGlobal(
       "fetch",
       respond(422, {
-        message: "Invalid",
+        message: "The given data was invalid.",
         errors: { mobile: ["Taken."], turnstile_token: ["Bad."] },
       }),
     );
     expect(await submitChefLead(idle, form())).toEqual({
       status: "error",
-      message: "Invalid",
+      message: MESSAGES.invalid,
       fieldErrors: { mobile: ["Taken."], turnstile_token: ["Bad."] },
     });
   });

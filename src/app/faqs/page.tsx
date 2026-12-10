@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { FaqsView } from "@/components/blocks/faqs-view";
 import { getFaqs } from "@/lib/cms";
+import { pageSeo } from "@/lib/seo";
 
 // /faqs has no CMS page: the FAQs come from /faqs?audience=, the headings are fixed design copy.
-export const metadata: Metadata = {
-  title: "FAQs | SupaChefs",
-  alternates: { canonical: "/faqs" },
-};
+export const metadata: Metadata = pageSeo({
+  title: "FAQs",
+  description:
+    "Answers about ordering homemade food in Cebu, paying in the app, delivery, and how we verify every chef: an ID check, a call and a kitchen visit.",
+  path: "/faqs",
+});
 
 export default async function Page() {
   const [customers, chefs] = await Promise.all([

@@ -39,7 +39,7 @@ const fieldClass =
 
 const selectClass = cn(
   fieldClass,
-  "w-full appearance-none border pr-10 outline-none focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-orange-tint aria-invalid:border-error",
+  "w-full appearance-none border pr-10 outline-none focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-error aria-invalid:bg-error-tint",
 );
 
 function SelectWrap({ children }: { children: React.ReactNode }) {
@@ -117,7 +117,9 @@ export function ChefLeadForm({
 
   const errs = state.status === "error" ? (state.fieldErrors ?? {}) : {};
   const err = (name: string) => clientErrors[name] || errs[name]?.[0];
+  // Every field but email is required; noValidate keeps the browser's own bubbles out, so say it with ARIA.
   const a11y = (name: string, hint?: string) => ({
+    "aria-required": name === "email" ? undefined : (true as const),
     "aria-invalid": err(name) ? (true as const) : undefined,
     "aria-describedby":
       [err(name) && `${name}-error`, hint].filter(Boolean).join(" ") ||
@@ -366,7 +368,8 @@ export function ChefLeadForm({
         {pending ? "Sending…" : "Send my application"}
       </Button>
       <p className="text-center text-[13px] text-secondary">
-        Details you send are handled as described in our{" "}
+        We use your name, number and area only to review your application and
+        contact you. See our{" "}
         <Link href="/privacy" className="underline">
           Privacy Policy
         </Link>

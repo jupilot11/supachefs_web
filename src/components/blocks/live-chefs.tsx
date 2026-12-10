@@ -1,6 +1,7 @@
 import { MapPin, Star } from "lucide-react";
 import { RevealItem, RevealList } from "@/components/motion/reveal";
 import { getTopChefs } from "@/lib/cms";
+import { isOptimizable } from "@/lib/image-hosts";
 import type { TopChef } from "@/lib/cms/schemas";
 import { Photo, Section, SectionHeader } from "./shared";
 
@@ -14,7 +15,7 @@ export function initials(name: string) {
     .slice(0, 2)
     .map((w) => w[0].toUpperCase())
     .join("");
-} 
+}
 
 function ChefCard({ chef: c }: { chef: TopChef }) {
   return (
@@ -25,7 +26,8 @@ function ChefCard({ chef: c }: { chef: TopChef }) {
       {c.image_url ? (
         <Photo
           src={c.image_url}
-          unoptimized
+          // Resized by next/image on our CDN; a photo stored anywhere else loads as uploaded.
+          unoptimized={!isOptimizable(c.image_url)}
           alt={`${c.name}${c.area ? `, home chef in ${c.area}` : ""}`}
           sizes="(min-width:1024px) 272px, (min-width:640px) 42vw, 78vw"
           className="aspect-[4/3] w-full"

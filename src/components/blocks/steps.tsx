@@ -116,9 +116,7 @@ export function Steps({
                 <h3
                   className={cn(
                     "font-bold text-primary",
-                    phones
-                      ? "text-lg leading-snug text-balance"
-                      : "text-[17px] lg:text-[19px]",
+                    phones ? "text-lg leading-snug text-balance" : "text-lg",
                   )}
                 >
                   {s.title}
@@ -127,8 +125,8 @@ export function Steps({
                   className={cn(
                     "text-secondary",
                     phones
-                      ? "text-[15px] leading-[1.55] lg:text-sm"
-                      : "text-[15px] leading-[1.55] lg:text-base lg:leading-[1.7]",
+                      ? "text-base leading-[1.55] lg:text-sm"
+                      : "text-base leading-[1.55] lg:leading-[1.7]",
                   )}
                 >
                   {s.body}

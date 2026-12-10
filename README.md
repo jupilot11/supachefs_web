@@ -64,11 +64,14 @@ CI (`.github/workflows/ci.yml`) runs all four.
 
 ## Deploying
 
-- Response headers are set in `next.config.ts` (CSP limited to `frame-ancestors 'self'`, `base-uri`,
-  `object-src`, plus `nosniff` and `Referrer-Policy`). Add the CMS admin origin to `frame-ancestors`
+- Response headers are set in `next.config.ts` (CSP: `frame-ancestors 'self'`, `base-uri`, `object-src`,
+  and `script-src` limited to this site plus `challenges.cloudflare.com` for Turnstile; plus `nosniff` and
+  `Referrer-Policy`). Add the CMS admin origin to `frame-ancestors`
   if the admin embeds previews. Set HSTS at the host or CDN.
-- The chef form forwards the leftmost `X-Forwarded-For` value to the API as `X-Client-IP`. Confirm how
-  your host treats that header before relying on per-IP rate limits.
+- The chef form forwards the visitor's IP to the API as `X-Client-IP` for the per-IP limit: the
+  rightmost `X-Forwarded-For` entry (the one the host's proxy appends; the leftmost is whatever the
+  browser sent). If the host or a CDN sets its own client-IP header (e.g. `cf-connecting-ip`,
+  `x-real-ip`), name it in `CLIENT_IP_HEADER` and it is used instead.
 
 ### Hostinger (Node.js web app, supachefs.com)
 

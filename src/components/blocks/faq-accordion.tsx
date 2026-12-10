@@ -48,12 +48,14 @@ export function FaqAccordion({
                 <Plus className="size-5" />
               </span>
             }
-            className="min-h-[72px] items-center gap-4 rounded-2xl border-0 px-5 py-3.5 text-[17px] leading-snug font-bold tracking-[-0.01em] hover:no-underline focus-visible:ring-0 lg:px-6 lg:text-lg"
+            className="min-h-[72px] items-center gap-4 rounded-2xl border-0 px-5 py-3.5 text-lg leading-snug font-bold tracking-[-0.01em] hover:no-underline focus-visible:ring-0 lg:px-6 lg:text-lg"
           >
             {f.question}
           </AccordionTrigger>
-          <AccordionContent>
-            <div className="flex max-w-[64ch] flex-col gap-3 px-5 pt-0 pb-6 text-base leading-[1.65] text-subhead lg:px-6 lg:text-[17px]">
+          {/* Closed answers stay in the HTML (hidden until found): find-in-page reaches them, and the FAQ
+              structured data only lists answers the page really contains. */}
+          <AccordionContent hiddenUntilFound>
+            <div className="flex max-w-[64ch] flex-col gap-3 px-5 pt-0 pb-6 text-base leading-[1.65] text-subhead lg:px-6 lg:text-lg">
               {paragraphs(f.answer).map((p, idx) => (
                 <p key={`${idx}-${p}`}>{p}</p>
               ))}

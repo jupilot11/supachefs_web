@@ -12,10 +12,16 @@ export default function GlobalError({
     <html lang="en">
       <body className="grid min-h-dvh place-items-center bg-off-white p-6">
         <main className="flex max-w-md flex-col items-start gap-4">
-          <span className="text-xl font-extrabold tracking-[-0.03em]">
-            Supa<span className="text-brand">Chefs</span>
-          </span>
-          <h1 className="text-[32px] leading-[1.1] font-extrabold tracking-[-0.025em] text-primary">
+          {/* The wordmark file, never typed out (guide §03). A plain img: this page replaces the root layout. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/supachefs-wordmark.png"
+            alt="SupaChefs"
+            width={132}
+            height={30}
+            className="h-[30px] w-auto"
+          />
+          <h1 className="text-[36px] leading-[1.1] font-extrabold tracking-[-0.025em] text-primary">
             Something went wrong.
           </h1>
           <p className="text-secondary">

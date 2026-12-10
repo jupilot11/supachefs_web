@@ -11,7 +11,7 @@ export async function PreviewBar() {
       Preview, not live
       <a
         href="/api/draft?exit=1"
-        className="inline-flex min-h-11 items-center underline hover:text-orange-mid"
+        className="inline-flex min-h-11 items-center underline hover:text-orange-tint hover:decoration-2"
       >
         Exit preview
       </a>

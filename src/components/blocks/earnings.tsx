@@ -1,6 +1,11 @@
 import { Reveal } from "@/components/motion/reveal";
 import type { BlockData, Settings } from "@/lib/cms/schemas";
-import { isFeeRow, parseAmount, receiveAmount } from "./earnings-math";
+import {
+  isFeeRow,
+  keepAmountTogether,
+  parseAmount,
+  receiveAmount,
+} from "./earnings-math";
 import { Section, SectionHeader } from "./shared";
 
 const peso = (n: number) =>
@@ -21,7 +26,7 @@ function Row({
       <dd
         className={
           strong
-            ? "text-xl font-extrabold text-primary"
+            ? "text-lg font-extrabold text-primary"
             : "font-bold text-primary"
         }
       >
@@ -67,21 +72,29 @@ export function Earnings({
                 value={calc ? `−${peso(calc.fee)}` : r.value}
               />
             ) : (
-              <Row key={`${idx}-${r.label}`} label={r.label} value={r.value} />
+              <Row
+                key={`${idx}-${r.label}`}
+                label={keepAmountTogether(r.label)}
+                value={r.value}
+              />
             ),
           )}
           {calc && (
             <div className="flex items-baseline justify-between gap-4 pt-4">
               <dt className="font-bold text-primary">You receive</dt>
-              <dd className="text-2xl font-extrabold text-orange-dark">
+              {/* Brand Orange is fine here: 24px ExtraBold is large text, so 3.8:1 passes */}
+              <dd className="text-2xl font-extrabold text-brand">
                 {peso(calc.net)}
               </dd>
             </div>
           )}
         </dl>
-        <p className="mt-5 text-sm text-secondary">
-          Payouts: {data.payout_schedule} to your {data.payout_method}.
-        </p>
+        {/* Both halves or neither: a blank one is dropped before it gets here */}
+        {data.payout_schedule && data.payout_method && (
+          <p className="mt-5 text-sm text-secondary">
+            Payouts: {data.payout_schedule} to your {data.payout_method}.
+          </p>
+        )}
       </Reveal>
     </Section>
   );

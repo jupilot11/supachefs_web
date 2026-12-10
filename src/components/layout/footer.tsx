@@ -7,10 +7,10 @@ import { Wordmark } from "./wordmark";
 type Item = { label: string; href: string | null };
 
 const linkClass =
-  "flex min-h-11 items-center text-[15px] font-medium whitespace-nowrap text-sand no-underline transition-colors hover:text-white lg:min-h-9";
+  "flex min-h-11 items-center text-base font-medium whitespace-nowrap text-sand no-underline transition-colors hover:text-white lg:min-h-9";
 const legalClass =
   "flex min-h-11 items-center text-sand underline underline-offset-4 hover:text-white lg:min-h-8";
-const headingClass = "mb-1 text-[15px] font-bold text-white";
+const headingClass = "mb-1 text-base font-bold text-white";
 
 const legal: Item[] = [
   { label: "Terms", href: "/terms" },
@@ -109,8 +109,8 @@ export function Footer({ settings }: { settings: Settings }) {
   return (
     <footer className="pt-10 pb-5 lg:pt-16 lg:pb-6">
       <div className="container-page">
-        {/* bg-charcoal stays as the base colour and the white focus-ring hook in globals.css; the gradient paints over it. */}
-        <div className="relative overflow-hidden rounded-[28px] bg-charcoal bg-linear-[160deg] from-near-black from-45% to-orange-deep text-white">
+        {/* Flat Charcoal: the guide never blends orange into a neutral, and never puts the logo on a gradient. bg-charcoal is also the white focus-ring hook in globals.css. */}
+        <div className="relative overflow-hidden rounded-[28px] bg-charcoal text-white">
           <Arcs />
           <div className="relative">
             <FooterLead
@@ -120,8 +120,8 @@ export function Footer({ settings }: { settings: Settings }) {
             <div className="px-5 pt-9 pb-2 text-sand lg:px-10 lg:pt-14">
               <div className="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,3.2fr)] lg:gap-12">
                 <div className="flex max-w-xs flex-col items-start gap-4">
-                  <Wordmark logoUrl={settings.logo_url} className="-ml-0.5" />
-                  <p className="text-[17px] leading-snug font-bold text-white">
+                  <Wordmark tone="white" className="-ml-0.5" />
+                  <p className="text-lg leading-snug font-bold text-white">
                     Real food. Real people.
                     <span className="block font-normal text-sand">
                       From home kitchens near you.
@@ -133,7 +133,11 @@ export function Footer({ settings }: { settings: Settings }) {
                     <nav key={g.title} aria-label={g.title}>
                       <h2 className={headingClass}>{g.title}</h2>
                       {g.items.map((i) => (
-                        <FooterLink key={i.label} item={i} className={linkClass} />
+                        <FooterLink
+                          key={i.label}
+                          item={i}
+                          className={linkClass}
+                        />
                       ))}
                     </nav>
                   ))}

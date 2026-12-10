@@ -10,6 +10,7 @@ import type { Settings } from "@/lib/cms/schemas";
 import { cn } from "cn";
 import type { VariantProps } from "class-variance-authority";
 import { hasStore } from "@/lib/cms/store";
+import { DownloadQr } from "./download-qr";
 import { StoreBadges } from "./store-badges";
 import { usePlatform } from "./use-platform";
 
@@ -73,7 +74,10 @@ export function DownloadButton({
         className="w-max gap-3.5 rounded-[14px] p-5"
       >
         <p className="text-sm font-semibold">Pick your store</p>
-        <StoreBadges store={store} />
+        <div className="flex items-center gap-5">
+          <StoreBadges store={store} />
+          <DownloadQr className="flex" />
+        </div>
       </PopoverContent>
     </Popover>
   );

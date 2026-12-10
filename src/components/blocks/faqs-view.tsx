@@ -29,8 +29,8 @@ function setTab(next: Audience) {
 }
 
 const label: Record<Audience, string> = {
-  customers: "For Customers",
-  chefs: "For Chefs",
+  customers: "For customers",
+  chefs: "For chefs",
 };
 const intro: Record<Audience, string> = {
   customers:
@@ -101,11 +101,13 @@ export function FaqsView({ data }: { data: Record<Audience, Faqs> }) {
       <section className="py-12 lg:py-[72px]">
         <div className="container-page flex flex-wrap items-center gap-x-16 gap-y-10">
           <div className="flex min-w-0 flex-[1_1_28rem] flex-col gap-4 lg:gap-5">
-            <span className="caps-label block text-orange-dark">Help · FAQs</span>
-            <h1 className="max-w-4xl text-[36px] leading-[1.08] font-extrabold tracking-[-0.025em] text-balance text-primary lg:text-[56px] lg:leading-[1.04] lg:tracking-[-0.03em]">
+            <span className="caps-label block text-orange-dark">
+              Help · FAQs
+            </span>
+            <h1 className="max-w-4xl text-[36px] leading-[1.08] font-extrabold tracking-[-0.025em] text-balance text-primary lg:text-5xl lg:leading-[1.1] lg:tracking-[-1px]">
               Questions, answered.
             </h1>
-            <p className="max-w-[520px] text-secondary lg:text-[19px]">
+            <p className="max-w-[520px] text-secondary lg:text-lg">
               {intro[tab]}
             </p>
 
@@ -114,7 +116,7 @@ export function FaqsView({ data }: { data: Record<Audience, Faqs> }) {
                 <TabsTrigger
                   key={a}
                   value={a}
-                  className="h-[50px] flex-none rounded-[10px] border-[1.5px] border-brand px-6 text-[15px] font-bold tracking-[-0.01em] text-orange-dark hover:bg-orange-wash hover:text-orange-dark data-active:border-orange-dark data-active:bg-orange-dark data-active:text-white data-active:shadow-none data-active:hover:bg-orange-dark data-active:hover:text-white md:h-[54px] md:text-base"
+                  className="h-[50px] flex-none rounded-[10px] border-[1.5px] border-brand px-6 text-base font-bold tracking-[-0.01em] text-orange-dark hover:bg-orange-wash hover:text-orange-dark md:h-[54px] md:text-base data-active:border-orange-dark data-active:bg-orange-dark data-active:text-white data-active:shadow-none data-active:hover:bg-orange-dark data-active:hover:text-white"
                 >
                   {label[a]}
                 </TabsTrigger>
@@ -137,7 +139,7 @@ export function FaqsView({ data }: { data: Record<Audience, Faqs> }) {
                   value={query}
                   onChange={(e) => type(e.target.value)}
                   placeholder="Search “pay”, “delivery”…"
-                  className="h-14 rounded-xl border-[1.5px] bg-white pr-14 pl-[52px] text-[17px] font-medium text-primary placeholder:text-secondary md:text-[17px] [&::-webkit-search-cancel-button]:hidden"
+                  className="h-14 rounded-xl border-[1.5px] bg-white pr-14 pl-[52px] text-lg font-medium text-primary placeholder:text-secondary md:text-lg [&::-webkit-search-cancel-button]:hidden"
                 />
                 {query && (
                   <button
@@ -163,7 +165,7 @@ export function FaqsView({ data }: { data: Record<Audience, Faqs> }) {
 
           {picks.length > 0 && (
             <div className="flex min-w-0 flex-[1_1_22rem] flex-col gap-3 rounded-2xl bg-orange-wash p-6 lg:rounded-[18px] lg:p-7">
-              <h2 className="mb-1 text-[22px] font-extrabold tracking-[-0.015em] text-primary">
+              <h2 className="mb-1 text-2xl font-extrabold tracking-[-0.015em] text-primary">
                 Start here
               </h2>
               {picks.map((p) => (
@@ -171,7 +173,7 @@ export function FaqsView({ data }: { data: Record<Audience, Faqs> }) {
                   key={p.id}
                   type="button"
                   onClick={() => startHere(String(p.id))}
-                  className="flex min-h-[60px] items-center justify-between gap-4 rounded-[14px] bg-white py-3.5 pr-4 pl-5 text-left text-[17px] leading-snug font-bold text-primary transition-colors hover:bg-orange-tint"
+                  className="flex min-h-[60px] items-center justify-between gap-4 rounded-[14px] bg-white py-3.5 pr-4 pl-5 text-left text-lg leading-snug font-bold text-primary transition-colors hover:bg-orange-tint"
                 >
                   {p.question}
                   <span
@@ -191,7 +193,14 @@ export function FaqsView({ data }: { data: Record<Audience, Faqs> }) {
         // A panel that is animating out keeps its own audience's questions, not the new tab's
         const groups = a === tab ? visible : data[a].groups;
         return (
-          <TabsContent key={a} value={a} className="bg-subtle py-10 lg:py-[88px]">
+          // keepMounted: the other audience's panel stays in the HTML (hidden), so every question the
+          // FAQPage structured data lists is on the page.
+          <TabsContent
+            key={a}
+            value={a}
+            keepMounted
+            className="bg-subtle py-10 lg:py-[88px]"
+          >
             <div className="container-page grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-16">
               {groups.length > 0 && (
                 <>
@@ -242,7 +251,7 @@ export function FaqsView({ data }: { data: Record<Audience, Faqs> }) {
                     id={anchor(a, g.topic)}
                     className="scroll-mt-28"
                   >
-                    <h2 className="mb-5 text-[28px] leading-[1.15] font-extrabold tracking-[-0.025em] text-primary lg:text-4xl">
+                    <h2 className="mb-5 text-2xl leading-[1.15] font-extrabold tracking-[-0.025em] text-primary lg:text-4xl">
                       {g.topic}
                     </h2>
                     <FaqAccordion
@@ -258,7 +267,7 @@ export function FaqsView({ data }: { data: Record<Audience, Faqs> }) {
                 ))}
                 {groups.length === 0 && (
                   <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-white p-6 lg:rounded-[18px] lg:p-10">
-                    <h2 className="text-[28px] leading-[1.1] font-extrabold tracking-[-0.02em] text-primary lg:text-4xl">
+                    <h2 className="text-2xl leading-[1.1] font-extrabold tracking-[-0.02em] text-primary lg:text-4xl">
                       Nothing matches “{query.trim()}”.
                     </h2>
                     <p className="max-w-[52ch] text-lg text-subhead">

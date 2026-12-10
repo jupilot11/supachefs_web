@@ -118,7 +118,7 @@ export function Photo({
   sizes,
   priority,
   unoptimized,
-  zoom = true,
+  zoom = alt !== "",
 }: {
   src?: string | null;
   alt?: string;
@@ -127,7 +127,8 @@ export function Photo({
   priority?: boolean;
   /** For photos from hosts next/image is not set up for (a chef's own upload on any storage). */
   unoptimized?: boolean;
-  /** A real photo opens full screen when clicked. Turn off where the photo sits inside a link or button. */
+  /** A real photo opens full screen when clicked. Off by default for decorative photos (alt=""), and where the
+   *  photo sits inside a link or button. */
   zoom?: boolean;
 }) {
   return (
@@ -148,7 +149,7 @@ export function Photo({
       ) : (
         <div
           aria-hidden="true"
-          className="absolute inset-0 grid place-items-center bg-orange-tint text-orange-mid"
+          className="absolute inset-0 grid place-items-center bg-orange-tint text-brand"
         >
           <Utensils className="size-12" />
         </div>
