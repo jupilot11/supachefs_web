@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { IMAGE_CDN_HOSTS } from "./src/lib/image-hosts";
+import { imagesConfig } from "./src/lib/image-hosts";
 
 // Same rule as fixturesEnabled() in src/lib/env.ts (a config file cannot import it).
 const fixtures =
@@ -39,6 +39,19 @@ const nextConfig: NextConfig = {
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       ],
     },
+    // For AI agents (RFC 8288): the site summary, and the home page as Markdown (src/proxy.ts serves it).
+    // No Vary: Accept here: Next replaces it with its own Vary on HTML. The Markdown responses carry it, and are
+    // private, no-store, so no cache can hand them to a browser.
+    {
+      source: "/",
+      headers: [
+        {
+          key: "Link",
+          value:
+            '</llms.txt>; rel="describedby"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"',
+        },
+      ],
+    },
   ],
   // The header's "How It Works" is a menu with no page of its own; a typed or shared /how-it-works lands on the customer page.
   // Temporary (307), so a How It Works overview page can take the address later.
@@ -53,19 +66,8 @@ const nextConfig: NextConfig = {
   // create-next-app enables Cache Components by default, which replaces that model.
   cacheComponents: false,
   partialPrefetching: false,
-  images: {
-    // AVIF first (smaller), WebP for browsers without it.
-    formats: ["image/avif", "image/webp"],
-    // next/image only serves hosts listed here: the API host, plus the exact CDN hosts the API returns
-    // image URLs on (src/lib/image-hosts.ts). Photos on any other host render unoptimized.
-    remotePatterns: [
-      new URL(`${apiBase}/**`),
-      ...IMAGE_CDN_HOSTS.map((hostname) => ({
-        protocol: "https" as const,
-        hostname,
-      })),
-    ],
-  },
+  // Formats and allowed hosts: src/lib/image-hosts.ts.
+  images: imagesConfig(apiBase),
   // Hostinger kills Turbopack's child-process pool during the Tailwind loader step ("node process exited
   // before we could connect"). Worker threads run inside the Next process instead.
   // shortcut: Next falls back to child processes on Node >= 24.13.1, so keep the host on Node 22.

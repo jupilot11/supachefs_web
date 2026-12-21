@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import nextConfig from "../../next.config";
-import { IMAGE_CDN_HOSTS, isOptimizable } from "./image-hosts";
+import { IMAGE_CDN_HOSTS, imagesConfig, isOptimizable } from "./image-hosts";
 
 describe("isOptimizable", () => {
   it("accepts site paths and https URLs on our CDN", () => {
@@ -18,14 +17,14 @@ describe("isOptimizable", () => {
   });
 });
 
-describe("next.config images", () => {
-  it("allows exactly the CDN hosts (plus the API host), no wildcard", () => {
-    const patterns = nextConfig.images?.remotePatterns ?? [];
-    const hosts = patterns.map((p) =>
-      p instanceof URL ? p.hostname : p.hostname,
-    );
-    for (const h of IMAGE_CDN_HOSTS) expect(hosts).toContain(h);
+describe("imagesConfig (next.config images)", () => {
+  const images = imagesConfig("https://api.supachefs.com");
+  it("allows exactly the CDN hosts plus the API host, no wildcard", () => {
+    const hosts = (images.remotePatterns ?? []).map((p) => p.hostname);
+    expect(hosts).toEqual(["api.supachefs.com", ...IMAGE_CDN_HOSTS]);
     expect(hosts.some((h) => h.includes("*"))).toBe(false);
-    expect(nextConfig.images?.formats).toEqual(["image/avif", "image/webp"]);
+  });
+  it("serves AVIF first, then WebP", () => {
+    expect(images.formats).toEqual(["image/avif", "image/webp"]);
   });
 });

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { agentPageFor, markdownUrl } from "./agent/pages";
 
 const SITE = "SupaChefs";
 const NAMES_SITE = /supachefs/i;
@@ -34,7 +35,13 @@ export function pageSeo({
   return {
     title: { absolute: fullTitle(title) },
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      // The same page as Markdown, for AI agents (src/proxy.ts).
+      ...(agentPageFor(path) && {
+        types: { "text/markdown": markdownUrl(path) },
+      }),
+    },
     openGraph: {
       siteName: SITE,
       type: "website",

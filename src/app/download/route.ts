@@ -15,5 +15,8 @@ export async function GET(request: Request) {
       : null;
   // Desktop or an unset store URL: land on the home page's download section. The public URL, not request.url:
   // behind the host's proxy that is the bind address (https://0.0.0.0:3000).
-  return Response.redirect(target ?? new URL("/#download", env().NEXT_PUBLIC_SITE_URL), 307);
+  return Response.redirect(
+    target ?? new URL("/#download", env().NEXT_PUBLIC_SITE_URL),
+    307,
+  );
 }
