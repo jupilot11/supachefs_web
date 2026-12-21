@@ -10,7 +10,9 @@
   },
   "contact": {
     "email": "admin@supachefs.com",
-    "messenger_url": null
+    "messenger_url": null,
+    "phone": "+63 32 123 4567",
+    "address": "12 Gorordo Ave, Lahug, Cebu City 6000"
   },
   "chef_form": {
     "areas": [

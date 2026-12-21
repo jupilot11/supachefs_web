@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ],
     ),
     ["/faqs", Promise.resolve(null)],
+    ["/contact", Promise.resolve(null)],
     ...(["terms", "privacy"] as LegalPage[]).map(
       (p): [string, Promise<string | null>] => [
         `/${p}`,

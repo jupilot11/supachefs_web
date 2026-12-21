@@ -90,10 +90,7 @@ export function Footer({ settings }: { settings: Settings }) {
       title: "Company",
       items: [
         { label: "About", href: "/about" },
-        {
-          label: "Contact",
-          href: contact.email ? `mailto:${contact.email}` : null,
-        },
+        { label: "Contact", href: "/contact" },
       ],
     },
   ]

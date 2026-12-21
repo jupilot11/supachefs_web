@@ -5,8 +5,11 @@ import { Nav } from "@/components/layout/nav";
 import { PreviewBar } from "@/components/layout/preview-bar";
 import { REVEAL_BOOT } from "@/components/motion/reveal";
 import { RevealObserver } from "@/components/motion/reveal-observer";
+import { WebMcpTools } from "@/components/agent/web-mcp";
+import { JsonLd } from "@/components/seo/json-ld";
 import { getSettings } from "@/lib/cms";
 import { env } from "@/lib/env";
+import { organizationLd, websiteLd } from "@/lib/structured-data";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -38,32 +41,7 @@ export function generateMetadata(): Metadata {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const settings = await getSettings();
-  const { social, contact } = settings;
-  const sameAs = [
-    social.facebook_url,
-    social.instagram_url,
-    social.tiktok_url,
-  ].filter(Boolean);
-  const orgJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "SupaChefs",
-    url: env().NEXT_PUBLIC_SITE_URL,
-    logo:
-      settings.logo_url ||
-      new URL(
-        "/images/supachefs-wordmark.png",
-        env().NEXT_PUBLIC_SITE_URL,
-      ).toString(),
-    ...(sameAs.length > 0 && { sameAs }),
-    ...(contact.email && {
-      contactPoint: {
-        "@type": "ContactPoint",
-        email: contact.email,
-        contactType: "customer support",
-      },
-    }),
-  };
+  const base = env().NEXT_PUBLIC_SITE_URL;
 
   return (
     // suppressHydrationWarning: the <head> script adds the "js" class before React hydrates.
@@ -76,13 +54,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT }} />
       </head>
       <body className="min-h-dvh overflow-x-clip">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
+        <JsonLd data={organizationLd(settings, base)} />
+        <JsonLd data={websiteLd(base)} />
         <RevealObserver />
+        <WebMcpTools />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-md focus:bg-white focus:px-4 focus:py-3"

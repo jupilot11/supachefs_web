@@ -18,7 +18,19 @@ export const settingsSchema = z.object({
     instagram_url: url,
     tiktok_url: url,
   }),
-  contact: z.object({ email: z.string().nullable(), messenger_url: url }),
+  contact: z.object({
+    email: z.string().nullable(),
+    messenger_url: url,
+    // Added after launch: an API deployed before them sends neither key. "" means unset, like the links.
+    phone: z
+      .string()
+      .nullish()
+      .transform((v) => v?.trim() || null),
+    address: z
+      .string()
+      .nullish()
+      .transform((v) => v?.trim() || null),
+  }),
   chef_form: z.object({
     areas: z.array(z.string()),
     heard_from: z.array(z.string()),

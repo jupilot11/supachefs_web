@@ -54,12 +54,13 @@ describe("the footer panel", () => {
     expect(out).not.toContain("Get the app");
   });
 
-  it("drops the contact prompt and the Contact link when no email is set", () => {
+  it("drops the contact prompt when no email is set, but keeps the Contact page link", () => {
     vi.mocked(usePathname).mockReturnValue("/faqs");
     const out = html({ email: null });
     expect(out).not.toContain("Still have a question");
     expect(out).not.toContain("mailto:");
-    expect(out).not.toContain(">Contact<");
+    // /contact always renders (phone, address, Messenger); agents and people look for it from every page
+    expect(out).toContain('href="/contact">Contact<');
   });
 
   it("keeps the prompt for Messenger alone, and adds social links only when set", () => {
