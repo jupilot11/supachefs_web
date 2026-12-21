@@ -20,6 +20,7 @@ type Ctx = { settings: Settings; slug: string };
 // block's default look. Keys alone collide (home and customers both have "trust").
 const variants: Record<string, string> = {
   "how-it-works-customers/steps": "phones",
+  "delete-account/steps": "phones",
   "home/trust": "checklist",
   "home/chef_cta": "band",
   "home/download": "download",

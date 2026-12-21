@@ -801,5 +801,46 @@
       }
     ],
     "updated_at": "2026-11-12T06:47:41+00:00"
+  },
+  "delete-account": {
+    "slug": "delete-account",
+    "title": "Delete account",
+    "seo": {
+      "title": "Delete your account",
+      "description": "How to delete your SupaChefs account and its data, in the app or by email without the app, and which records the law makes us keep.",
+      "og_image_url": null
+    },
+    "sections": [
+      {
+        "key": "steps",
+        "type": "steps",
+        "data": {
+          "eyebrow": "",
+          "title": "Delete it in the app",
+          "body": "Takes under a minute. Your account is deleted straight away.",
+          "items": [
+            {
+              "title": "Open Settings",
+              "body": "Sign in, tap Profile at the bottom, then Settings.",
+              "chips": [],
+              "image_url": null
+            },
+            {
+              "title": "Tap Delete Account",
+              "body": "It's the last row in Settings, in red.",
+              "chips": [],
+              "image_url": null
+            },
+            {
+              "title": "Confirm",
+              "body": "Tap Delete Account again. Your account and its data are gone.",
+              "chips": [],
+              "image_url": null
+            }
+          ]
+        }
+      }
+    ],
+    "updated_at": "2026-12-21T09:00:00+08:00"
   }
 }

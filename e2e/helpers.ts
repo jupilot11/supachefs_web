@@ -9,6 +9,7 @@ export const ROUTES = [
   "/faqs",
   "/terms",
   "/privacy",
+  "/delete-account",
 ];
 
 // Cloudflare's script is stubbed: render() drops the hidden token field the real widget adds.
