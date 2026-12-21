@@ -18,6 +18,23 @@ export async function loadPage(slug: PageSlug): Promise<Page> {
   }
 }
 
+/**
+ * For a page that must always render (Google Play checks /delete-account): null when the page is unpublished or the
+ * CMS can't serve it, so the route shows its built-in copy instead of a 404 or an error.
+ */
+export async function loadPageOrNull(slug: PageSlug): Promise<Page | null> {
+  const { isEnabled } = await draftMode();
+  try {
+    return await getPage(slug, { preview: isEnabled });
+  } catch (e) {
+    // Unpublished (or not migrated yet) is expected: one line. Anything else keeps its stack.
+    if (e instanceof CmsError && e.notFound)
+      console.warn(`[cms] ${slug} is not published, built-in copy shown`);
+    else console.warn(`[cms] ${slug} unavailable, built-in copy shown:`, e);
+    return null;
+  }
+}
+
 export async function pageMetadata(
   slug: PageSlug,
   path: string,

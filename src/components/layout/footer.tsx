@@ -15,6 +15,8 @@ const headingClass = "mb-1 text-base font-bold text-white";
 const legal: Item[] = [
   { label: "Terms", href: "/terms" },
   { label: "Privacy Policy", href: "/privacy" },
+  // Google Play links here from the Data safety form; keep it reachable from every page.
+  { label: "Delete account", href: "/delete-account" },
 ];
 
 function FooterLink({ item, className }: { item: Item; className: string }) {
@@ -151,7 +153,7 @@ export function Footer({ settings }: { settings: Settings }) {
               </div>
 
               <div className="mt-10 grid gap-1 border-t border-white/12 pt-2 pb-1 text-[13px] lg:mt-14 lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-6">
-                <nav aria-label="Legal" className="flex gap-x-5">
+                <nav aria-label="Legal" className="flex flex-wrap gap-x-5">
                   {legal.map((i) => (
                     <FooterLink key={i.label} item={i} className={legalClass} />
                   ))}

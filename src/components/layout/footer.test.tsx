@@ -36,6 +36,7 @@ describe("the footer panel", () => {
       expect(out).toContain(`aria-label="${label}"`);
     expect(out).toContain('href="/become-a-chef"');
     expect(out).toContain('href="/privacy"');
+    expect(out).toContain('href="/delete-account"');
     expect(out).toContain("Get the app");
     expect(out).toContain("Download on the App Store");
   });

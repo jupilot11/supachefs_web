@@ -262,5 +262,6 @@ export const PAGE_SLUGS = [
   "how-it-works-chefs",
   "become-a-chef",
   "about",
+  "delete-account",
 ] as const;
 export type PageSlug = (typeof PAGE_SLUGS)[number];
