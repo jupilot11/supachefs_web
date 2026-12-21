@@ -185,8 +185,9 @@ export default async function Page() {
               What we keep, and for how long
             </h2>
             <p className="mt-4 text-secondary">
-              Philippine law makes us keep some records. They no longer show
-              your name or contact details.
+              Philippine law makes us keep some records. They are no longer
+              linked to your name. Past orders keep the delivery address and
+              phone number given for each order.
             </p>
             <table className="mt-4 w-full border-collapse text-left">
               <caption className="sr-only">

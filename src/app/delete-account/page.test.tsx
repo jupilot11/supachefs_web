@@ -135,6 +135,11 @@ describe("delete-account page", () => {
           `<th scope="row"[^>]*>${record}</th><td[^>]*>${period.replace("'", "&#x27;")}</td>`,
         ),
       );
+    // wipe() leaves orders as they are: say so, and never claim kept records hold no contact details
+    expect(text).toContain(
+      "Past orders keep the delivery address and phone number given for each order",
+    );
+    expect(text).not.toContain("no longer show your name or contact details");
     expect(html).toContain('href="/privacy"');
   });
 
